@@ -1591,7 +1591,8 @@ const INV_POSTEN = {
 const TAETIGKEIT_OPTS = [{ v: "zaehlen", t: "zählen" }, { v: "messen", t: "messen" }, { v: "wiegen", t: "wiegen" }, { v: "schaetzen", t: "schätzen" }, { v: "belege", t: "Belege prüfen" }];
 
 /* ---------- Werktage: Zähltage und Bewegungen nie am Wochenende oder an Feiertagen in NRW ---------- */
-const FEIERTAGE = new Set(["2026-01-01", "2026-04-03", "2026-04-06", "2026-05-01", "2026-05-14", "2026-05-25", "2026-06-04", "2026-10-03", "2026-11-01", "2026-12-25", "2026-12-26",
+const FEIERTAGE = new Set(["2025-01-01", "2025-04-18", "2025-04-21", "2025-05-01", "2025-05-29", "2025-06-09", "2025-06-19", "2025-10-03", "2025-11-01", "2025-12-25", "2025-12-26",
+  "2026-01-01", "2026-04-03", "2026-04-06", "2026-05-01", "2026-05-14", "2026-05-25", "2026-06-04", "2026-10-03", "2026-11-01", "2026-12-25", "2026-12-26",
   "2027-01-01", "2027-03-26", "2027-03-29", "2027-05-01", "2027-05-06", "2027-05-17", "2027-05-27"]);
 const tagDatum = off => new Date(Date.UTC(2026, 11, 31) + off * 864e5);
 function istWerktag(off){ const d = tagDatum(off); const w = d.getUTCDay(); return w !== 0 && w !== 6 && !FEIERTAGE.has(d.toISOString().slice(0, 10)); }
@@ -2616,6 +2617,127 @@ T.ekVergleich = R => {
   if (vJ - sJ !== ekJ || bJ <= 0 || ekJ <= 0) t.pruef.push("Inventarvergleich falsch");
   return t;
 };
+
+/* ---------------- Bereich Inventar und Bilanz: Aufbewahrungsfristen ----------------
+   Werte und Wortlaut wie im Wiederholungsblatt LS 8 (Rechtsstand von Louis, GO 27.11.2026).
+   Nicht Teil der Generalprobe. */
+const FRIST_REGEL = "<b>10 Jahre:</b> Bücher, Inventare, Eröffnungsbilanzen, Jahresabschlüsse (Bilanz). <b>8 Jahre:</b> Buchungsbelege, zum Beispiel Rechnungen, Kontoauszüge, Quittungen. <b>6 Jahre:</b> Handelsbriefe, also empfangene Briefe und Kopien eigener Briefe, zum Beispiel Angebote, Bestellungen, Auftragsbestätigungen.";
+const FRIST_BEGINN = "<b>Fristbeginn:</b> Die Frist beginnt mit dem Schluss des Kalenderjahres, in dem die Unterlage entstanden ist.";
+const FRIST_OPTS = [{ v: "6", t: "6 Jahre" }, { v: "8", t: "8 Jahre" }, { v: "10", t: "10 Jahre" }];
+const FRIST_ART = { 10: "Unterlage mit 10 Jahren", 8: "Buchungsbeleg", 6: "Handelsbrief" };
+/* d: mit Datum nutzbar (Profi). Bücher, Inventare und Bilanzen nur ohne Datum, weil dort das Jahr der Aufstellung zählt. */
+const FRIST_POOL = [
+  { id: "inv", t: "Inventar der Velowerk zum 31.12.2026", j: 10, w: "Inventare werden 10 Jahre aufbewahrt, wie Bücher, Eröffnungsbilanzen und Jahresabschlüsse." },
+  { id: "bil", t: "Bilanz der Velowerk zum 31.12.2026", j: 10, w: "Die Bilanz gehört zum Jahresabschluss. Jahresabschlüsse werden 10 Jahre aufbewahrt." },
+  { id: "eb", t: "Eröffnungsbilanz der Velowerk zum 01.01.2026", j: 10, w: "Eröffnungsbilanzen werden wie Inventare und Jahresabschlüsse 10 Jahre aufbewahrt." },
+  { id: "ja", t: "Jahresabschluss 2026, unterschrieben von den Geschäftsführern", j: 10, w: "Jahresabschlüsse werden 10 Jahre aufbewahrt." },
+  { id: "kb", t: "Kassenbuch der Velowerk für das Jahr 2026", j: 10, w: "Das Kassenbuch ist ein Buch der Buchführung. Bücher werden 10 Jahre aufbewahrt." },
+  { id: "er", t: "Eingangsrechnung der Alu-Rohr Westfalen GmbH über Aluminiumrohre", j: 8, d: true, w: "Eine Rechnung ist ein Buchungsbeleg, weil danach gebucht wird. Buchungsbelege werden 8 Jahre aufbewahrt." },
+  { id: "ar", t: "Ausgangsrechnung der Velowerk an Zweirad Kaiser", j: 8, d: true, w: "Auch die eigene Rechnung an einen Kunden ist ein Buchungsbeleg. Buchungsbelege werden 8 Jahre aufbewahrt." },
+  { id: "ka", t: "Kontoauszug der Sparbank Ruhr", j: 8, d: true, w: "Nach dem Kontoauszug wird gebucht. Er ist ein Buchungsbeleg und wird 8 Jahre aufbewahrt." },
+  { id: "qu", t: "Quittung über eine Barzahlung aus der Kasse", j: 8, d: true, w: "Die Quittung belegt eine Barzahlung. Danach wird gebucht. Sie ist ein Buchungsbeleg und wird 8 Jahre aufbewahrt." },
+  { id: "bon", t: "Kassenbon über Druckerpapier für das Büro", j: 8, d: true, w: "Der Kassenbon ist ein Buchungsbeleg, weil danach gebucht wird. Buchungsbelege werden 8 Jahre aufbewahrt." },
+  { id: "ang", t: "Angebot der Schaltwerk Süd GmbH an die Velowerk", j: 6, d: true, w: "Ein empfangenes Angebot ist ein Handelsbrief. Handelsbriefe werden 6 Jahre aufbewahrt." },
+  { id: "best", t: "Bestellung von Zweirad Kaiser bei der Velowerk", j: 6, d: true, w: "Eine empfangene Bestellung ist ein Handelsbrief. Handelsbriefe werden 6 Jahre aufbewahrt." },
+  { id: "kbest", t: "Kopie der Bestellung der Velowerk bei der Alu-Rohr Westfalen GmbH", j: 6, d: true, w: "Die Kopie eines eigenen Briefs zu einem Geschäft ist ein Handelsbrief. Handelsbriefe werden 6 Jahre aufbewahrt." },
+  { id: "kab", t: "Kopie der Auftragsbestätigung der Velowerk an Zweirad Kaiser", j: 6, d: true, w: "Die Kopie einer eigenen Auftragsbestätigung ist ein Handelsbrief. Handelsbriefe werden 6 Jahre aufbewahrt." },
+  { id: "mail", t: "Angebot der Velowerk an einen Fahrradhändler per E-Mail, als Kopie gespeichert", j: 6, d: true, w: "Auch eine E-Mail zu einem Geschäft ist ein Handelsbrief. Kopien eigener Handelsbriefe werden 6 Jahre aufbewahrt." }
+];
+const FRIST_TIPP = {
+  10: "Ist es ein Buch, ein Inventar oder ein Teil des Jahresabschlusses?",
+  8: "Wird danach gebucht? Dann ist es ein Buchungsbeleg.",
+  6: "Ist es ein geschäftliches Schreiben, nach dem nicht gebucht wird, zum Beispiel ein Angebot oder eine Bestellung?"
+};
+/* Lösungsfolge ohne Muster: alle drei Fristen dabei, nie zweimal dieselbe nacheinander, keine Wiederholung im Takt von drei */
+function fristFolgeOk(js){
+  if (js.length < 3) return new Set(js).size === js.length;
+  if (new Set(js).size < 3) return false;
+  for (let i = 1; i < js.length; i++) if (js[i] === js[i - 1]) return false;
+  if (js.length > 3 && js.every((x, i) => i < 3 || x === js[i - 3])) return false;
+  return true;
+}
+/* Datum aus 2025 und 2026, nur Werktage in NRW. Offset 0 ist der 31.12.2026. */
+function fristDatum(R){ const off = ziehWerktag(() => R.int(-729, 0)); return { off, text: datumText(off), jahr: tagDatum(off).getUTCFullYear() }; }
+
+class JahrFeld extends NumFeld {
+  /* Jahreszahl. „2034“ und „31.12.2034“ gelten. */
+  constructor(soll, o = {}){
+    super(soll, Object.assign({ label: "Jahr" }, o, { art: "jahr" }));
+    this.input.setAttribute("inputmode", "numeric"); this.input.setAttribute("maxlength", "11");
+    this.el.classList.add("jahr");
+  }
+  txt(v){ return String(v); }
+  wert(){ const m = this.input.value.trim().replace(/\s+/g, "").match(/^(?:31\.12\.?)?(\d{4})$/); return m ? Number(m[1]) : NaN; }
+}
+
+T.fristZuordnen = (R, o = {}) => {
+  const n = o.n || 5;
+  const pool = FRIST_POOL.filter(x => !(o.ohne || []).includes(x.id));
+  let ws;
+  for (let i = 0; i < 200; i++){
+    if (o.mit10){ ws = R.shuffle([R.pick(pool.filter(x => x.j === 10)), R.pick(pool.filter(x => x.j !== 10))]); }
+    else {
+      const je = [10, 8, 6].map(j => R.pick(pool.filter(x => x.j === j)));
+      const rest = R.sample(pool.filter(x => !je.includes(x)), n - 3);
+      ws = R.shuffle([...je, ...rest]);
+    }
+    if (fristFolgeOk(ws.map(w => w.j))) break;
+  }
+  const t = neuerTeil(n === 2 ? "Ordne jeder Unterlage der Velowerk die Aufbewahrungsfrist zu." : "Ordne jeder Unterlage der Velowerk die Aufbewahrungsfrist zu. Tippe 6, 8 oder 10 Jahre an.", n === 2 ? 2 : 5);
+  if (o.hilfe) t.inhalt.append(hilfe(FRIST_REGEL + " Eine Rechnung ist ein <b>Buchungsbeleg</b>, weil danach gebucht wird."));
+  ws.forEach((w, i) => {
+    const f = new WahlFeld(FRIST_OPTS, String(w.j), { kurz: true, spalten: 3, label: "Unterlage " + (i + 1) + ", Aufbewahrungsfrist", tipp: "Unterlage " + (i + 1) + ": " + FRIST_TIPP[w.j] });
+    t.inhalt.append(h("div", { class: "bsatz" }, vwFall(i + 1, w.t), h("div", { class: "zeile-feld" }, h("span", { class: "lab" }, "Frist"), t.f(f))));
+  });
+  t.erkl = h("ul", null, ws.map((w, i) => h("li", null, (i + 1) + ". " + w.t + ": " + w.j + " Jahre. " + w.w)));
+  t.benutzt = ws.map(w => w.id);
+  if (!fristFolgeOk(ws.map(w => w.j))) t.pruef.push("Lösungsfolge der Fristen hat ein Muster: " + ws.map(w => w.j).join(", "));
+  if (new Set(ws.map(w => w.id)).size !== ws.length || ws.length !== n) t.pruef.push("Unterlagen doppelt oder falsche Anzahl");
+  if (o.mit10 && !ws.some(w => w.j === 10)) t.pruef.push("Keine Unterlage mit 10 Jahren");
+  return t;
+};
+
+T.fristJahr = (R, o = {}) => {
+  const n = o.n || 3;
+  const pool = FRIST_POOL.filter(x => x.d && !(o.ohne || []).includes(x.id));
+  let ws, ds;
+  for (let i = 0; i < 200; i++){
+    const b = R.pick(pool.filter(x => x.j === 8)), hb = R.pick(pool.filter(x => x.j === 6));
+    ws = R.shuffle([b, hb, ...R.sample(pool.filter(x => x !== b && x !== hb), n - 2)]);
+    ds = ws.map(() => fristDatum(R));
+    if (new Set(ws.map((w, k) => ds[k].jahr + w.j)).size > 1) break;
+  }
+  const t = neuerTeil("Bis wann muss die Velowerk jede Unterlage aufbewahren? Trag das Jahr ein. Die Frist endet immer am 31.12.", n);
+  if (o.hilfe) t.inhalt.append(hilfe(FRIST_BEGINN + " Rechne: Jahr der Unterlage + Frist in Jahren."));
+  const erkl = [];
+  ws.forEach((w, i) => {
+    const d = ds[i], soll = d.jahr + w.j, nr = "Unterlage " + (i + 1) + ": ";
+    const f = new JahrFeld(soll, { label: "Unterlage " + (i + 1) + ", aufbewahren bis 31.12. des Jahres", tipp: fe => {
+      const v = fe.wert();
+      if (fe.input.value.trim() === "") return nr + "Das Jahr fehlt noch.";
+      if (!Number.isFinite(v)) return nr + "Trag nur das Jahr mit vier Ziffern ein, zum Beispiel 2030.";
+      if (v === soll + 1) return nr + "Die Frist beginnt am 31.12. des Jahres, in dem die Unterlage entstanden ist. Zähle von diesem Jahr aus.";
+      if ([6, 8, 10].some(j => j !== w.j && v === d.jahr + j)) return nr + "Prüfe die Frist. " + FRIST_TIPP[w.j];
+      return nr + "Rechne: Jahr der Unterlage + Frist in Jahren.";
+    } });
+    t.inhalt.append(h("div", { class: "bsatz" }, vwFall(i + 1, w.t + " vom " + d.text), zeileFeld("aufbewahren bis 31.12.", f))); t.f(f);
+    erkl.push(h("li", null, (i + 1) + ". " + w.t + " vom " + d.text + ": " + FRIST_ART[w.j] + ", " + w.j + " Jahre. Fristbeginn 31.12." + d.jahr + ", aufbewahren bis 31.12." + soll + ", vernichten ab 01.01." + (soll + 1) + "."));
+    if (soll !== d.jahr + w.j || d.jahr < 2025 || d.jahr > 2026 || !istWerktag(d.off)) t.pruef.push("Fristende oder Datum falsch");
+  });
+  t.erkl = h("div", null, h("p", null, html("Die Frist beginnt mit dem Schluss des Kalenderjahres, in dem die Unterlage entstanden ist. Danach zählst du die Jahre der Frist dazu.")), h("ul", null, erkl));
+  t.benutzt = ws.map(w => w.id);
+  if (!ws.some(w => w.j === 8) || !ws.some(w => w.j === 6)) t.pruef.push("Profi ohne Buchungsbeleg oder ohne Handelsbrief");
+  if (ws.some(w => !w.d)) t.pruef.push("Unterlage mit 10 Jahren hat ein Datum");
+  if (new Set(ws.map(w => w.id)).size !== ws.length) t.pruef.push("Unterlagen doppelt");
+  return t;
+};
+/* Klausurniveau: zwei zuordnen (eine davon mit 10 Jahren), zwei mit Datum */
+function fristMix(R){
+  const a = T.fristZuordnen(R, { n: 2, mit10: true });
+  const b = T.fristJahr(R, { n: 2, ohne: a.benutzt });
+  if (a.benutzt.some(id => b.benutzt.includes(id))) b.pruef.push("Unterlage in a) und b) doppelt");
+  return [a, b];
+}
 </script>
 <script>
 "use strict";
@@ -2654,13 +2776,15 @@ const BEREICHE = [
 <dt>Niederstwertprinzip</dt><dd>Für Vorräte im Umlaufvermögen gilt das strenge Niederstwertprinzip (§ 253 Abs. 1 und 4 HGB). Vergleiche den Einstandspreis mit dem Tagespreis am Stichtag. Der niedrigere zählt. Die Anschaffungskosten sind die Obergrenze: Ein gestiegener Preis darf nicht angesetzt werden. Unverkäufliche Ware wird auf 0,00 € abgewertet.</dd>
 <dt>Wert, Wertminderung, Inventurwert</dt><dd>Wert = Istbestand · Einstandspreis. Wertminderung = Wert − Inventurwert. Inventurwert = Menge · niedrigerer Preis, unverkäufliche Stücke mit 0,00 €.</dd>
 <dt>Vorsichtsprinzip</dt><dd>Vermögen darf nicht zu hoch ausgewiesen werden. Das schützt die Gläubiger, zum Beispiel Banken und Lieferer.</dd></dl>` },
-  { id: "inventar", nr: 2, titel: "Inventar und Bilanz", kurzT: "Inventar und Bilanz", min: 20, kurz: "Inventar und Bilanz aus Inventurwerten, Eigenkapital, Aktiv- und Passivseite",
+  { id: "inventar", nr: 2, titel: "Inventar und Bilanz", kurzT: "Inventar und Bilanz", min: 20, kurz: "Inventar und Bilanz aus Inventurwerten, Eigenkapital, Aktiv- und Passivseite, Aufbewahrungsfristen",
     stufen: {
-      G: [{ t: "Grundbegriffe zu Inventar und Bilanz", f: R => [T.inventarFragen(R)] }],
+      G: [{ t: "Grundbegriffe zu Inventar und Bilanz", f: R => [T.inventarFragen(R)] }, { t: "Aufbewahrungsfristen zuordnen", f: R => [T.fristZuordnen(R, { n: 5, hilfe: true })] }],
       K: [{ t: "Bilanz aus Inventurwerten aufstellen", f: R => [T.bilanzErstellen(R)] },
-        { t: "Bilanz verstehen und beurteilen", f: R => [T.seiten(R), T.invBil(R), T.aussageBilanz(R)] }],
+        { t: "Bilanz verstehen und beurteilen", f: R => [T.seiten(R), T.invBil(R), T.aussageBilanz(R)] },
+        { t: "Aufbewahrungsfristen", f: R => fristMix(R) }],
       P: [{ t: "Bilanz unter Zeitdruck", uhr: 12, f: R => [T.bilanzErstellen(R, { profi: true })] },
-        { t: "Zwei Inventare vergleichen", f: R => [T.ekVergleich(R)] }]
+        { t: "Zwei Inventare vergleichen", f: R => [T.ekVergleich(R)] },
+        { t: "Bis wann aufbewahren?", f: R => [T.fristJahr(R, { n: 3 })] }]
     },
     nachlesen: `<dl>
 <dt>Inventar</dt><dd>Ausführliches Verzeichnis aller Vermögensteile und Schulden nach Art, Menge und Wert. Es steht in Staffelform, also alles untereinander: A. Vermögen, B. Schulden, C. Ermittlung des Reinvermögens.</dd>
@@ -2674,7 +2798,9 @@ const BEREICHE = [
 <dt>Langfristige Bankverbindlichkeiten (LBV)</dt><dd>Alle Darlehen der Banken mit langer Laufzeit, auch Hypothekendarlehen. In der Bilanz stehen sie zusammen in einem Posten.</dd>
 <dt>Unterschiede Inventar und Bilanz</dt><dd>Form: Staffelform gegen Kontenform. Ausführlichkeit: einzeln mit Menge gegen zusammengefasst nur mit Werten. Unterschrift: Der Jahresabschluss mit der Bilanz wird unterschrieben, das Inventar nicht.</dd>
 <dt>Eigenkapital ist kein Geld</dt><dd>Das Eigenkapital steht auf der Passivseite. Es ist eine Rechengröße (Vermögen minus Schulden). Wie viel Geld da ist, zeigen Kasse und Bankguthaben auf der Aktivseite.</dd>
-<dt>Forderungen sind kein Geld</dt><dd>Forderungen a. L. L. sind offene Rechnungen an Kunden. Das Geld kommt erst, wenn die Kunden bezahlen.</dd></dl>` },
+<dt>Forderungen sind kein Geld</dt><dd>Forderungen a. L. L. sind offene Rechnungen an Kunden. Das Geld kommt erst, wenn die Kunden bezahlen.</dd>
+<dt>Aufbewahrungsfristen</dt><dd>Das Finanzamt prüft die Buchführung oft erst Jahre später. Deshalb müssen Unterlagen aufbewahrt werden (§ 257 HGB, § 147 AO). ${FRIST_REGEL} Eine Rechnung ist ein Buchungsbeleg, weil danach gebucht wird. Seit dem 01.01.2025 gelten für Buchungsbelege 8 Jahre statt 10 Jahre.</dd>
+<dt>Fristbeginn</dt><dd>Die Frist beginnt mit dem Schluss des Kalenderjahres, in dem die Unterlage entstanden ist. Beispiel: Beleg vom 15.03.2026. Fristbeginn 31.12.2026, Fristende nach 8 Jahren am 31.12.2034, vernichten ab 01.01.2035.</dd></dl>` },
   { id: "werte", nr: 3, titel: "Werteveränderungen in der Bilanz", kurzT: "Werteveränderungen", min: 15, kurz: "Aktivtausch, Passivtausch, Aktiv-Passiv-Mehrung, Aktiv-Passiv-Minderung",
     stufen: {
       G: [{ t: "Einen Fall untersuchen", f: R => [T.wvEinzel(R)] }, { t: "Vier Fälle, vier Arten", f: R => [T.wvKurz(R)] }],
@@ -3181,6 +3307,7 @@ function pruefeEine(gen, seed){
     if (f instanceof NumFeld){
       f.input.value = String(f.soll).replace(".", ","); if (!f.ok()) fehler.push("Eingabe ohne Tausenderpunkt wird nicht erkannt");
       if (Number.isInteger(f.soll) && f.art === "eur"){ f.input.value = f.soll + ",-"; if (!f.ok()) fehler.push("Eingabe mit ,- wird nicht erkannt"); f.input.value = eur(f.soll).replace(",00", ",–") + " €"; if (!f.ok()) fehler.push("Eingabe mit ,– wird nicht erkannt"); }
+      if (f instanceof JahrFeld){ if (f.el.classList.contains("eur")) fehler.push("Jahresfeld zeigt das Eurozeichen"); f.input.value = "31.12." + f.soll; if (!f.ok()) fehler.push("Jahr mit 31.12. wird nicht erkannt"); f.input.value = String(f.soll + 1); if (f.ok()) fehler.push("Falsches Jahr gilt als richtig"); }
       if (f.o.leerNull && f.soll === 0){ for (const x of ["", "–", "-", "0", "0,00"]){ f.input.value = x; if (!f.ok()) fehler.push("Wertminderung „" + x + "“ gilt nicht als 0,00"); } }
       f.fuelleRichtig();
     }
