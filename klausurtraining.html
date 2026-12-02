@@ -286,6 +286,62 @@ caption{caption-side:top;text-align:left;font-weight:600;padding:2px 0 6px}
 .ebbk-tab thead th{background:var(--db);font-family:var(--f-text)}
 .ebbk-tab th,.ebbk-tab td{border-color:var(--linie)}
 
+
+/* ===== Tippen statt Ausklappliste: Auswahlblatt von unten ===== */
+.auswahl-anzeige{width:100%;text-align:left;cursor:pointer}
+button.auswahl-anzeige:disabled{cursor:default}
+.auswahl select.versteckt{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;inset:auto}
+dialog.blatt{position:fixed;inset:auto 0 0 0;margin:0 auto;width:100%;max-width:720px;max-height:82vh;border:0;border-radius:18px 18px 0 0;padding:0;background:var(--karte);color:var(--text);box-shadow:0 -8px 30px rgba(11,17,32,.25)}
+dialog.blatt::backdrop{background:rgba(11,17,32,.45)}
+.blatt-kopf{position:sticky;top:0;background:var(--karte);display:flex;align-items:center;gap:10px;padding:14px 16px 10px;border-bottom:1px solid var(--linie);z-index:1}
+.blatt-kopf b{flex:1;font:700 18px/1.2 var(--f-titel);color:var(--titel)}
+.blatt-zu{min-height:44px;min-width:44px;border:1px solid var(--linie);border-radius:10px;background:var(--karte);color:var(--db);font-weight:600;padding:0 12px;cursor:pointer}
+.blatt-inhalt{padding:6px 16px calc(18px + env(safe-area-inset-bottom))}
+.blatt-gruppe{font:600 13px/1.2 var(--f-text);color:var(--meta);text-transform:uppercase;letter-spacing:.05em;margin:12px 0 6px}
+.blatt-liste{display:grid;grid-template-columns:1fr;gap:8px}
+.blatt-liste.sp2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.blatt-wahl{min-height:52px;border:1px solid var(--bedien);border-radius:10px;background:var(--karte);color:var(--titel);font:600 15px/1.25 var(--f-text);padding:8px 10px;text-align:left;cursor:pointer;overflow-wrap:break-word;hyphens:manual}
+.blatt-liste.sp2 .blatt-wahl{text-align:center}
+.blatt-wahl[aria-pressed="true"]{background:var(--db);border-color:var(--db);color:#FFFFFF}
+.blatt-wahl:active{transform:scale(.98)}
+.blatt-leeren{margin-top:12px;min-height:44px;width:100%;border:1px dashed var(--bedien);border-radius:10px;background:transparent;color:var(--meta);cursor:pointer}
+
+/* ===== Geschäftsgang zum Antippen ===== */
+.gang-steuer{position:sticky;top:var(--leiste-h);z-index:20;background:var(--grund);padding:6px 0 8px;box-shadow:0 6px 8px -8px rgba(22,35,61,.35);margin:12px 0 4px;border-bottom:1px solid var(--linie)}
+.gang-schritte{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:none}
+.gang-schritte::-webkit-scrollbar{display:none}
+.gang-schritt{flex:none;min-width:44px;min-height:36px;padding:0 10px;border-radius:999px;border:1.5px solid var(--bedien);background:var(--karte);color:var(--titel);font:600 14px/1 var(--f-text);cursor:pointer}
+.gang-schritt.gesetzt{border-color:var(--db);background:var(--auswahl)}
+.gang-schritt[aria-current="step"]{background:var(--db);border-color:var(--db);color:#FFFFFF}
+.gang-fall{background:var(--karte);border-left:4px solid var(--db);border-radius:8px;padding:6px 10px;font-size:14px;line-height:1.3}
+.gang-fall b{color:var(--titel)}
+.gang-fall .betrag{font-weight:600;color:var(--titel);white-space:nowrap}
+.gang-frage{font-weight:600;color:var(--db);font-size:14px;margin-top:4px}
+.gang-knoepfe{display:flex;gap:8px;margin-top:8px}
+.gang-knoepfe button{flex:1;min-height:44px;border-radius:10px;border:1px solid var(--linie);background:var(--karte);color:var(--db);font:600 15px/1 var(--f-text);cursor:pointer;padding:0 8px}
+.gang-knoepfe button.pruef{border:1.5px solid var(--db)}
+.gang-knoepfe button:disabled{opacity:.4;cursor:default}
+.gang-rueck{margin-top:6px;border-radius:10px;padding:6px 10px;font-size:14px;line-height:1.3}
+.gang-rueck.ok{background:var(--ok-f);border:1px solid var(--ok-r);color:var(--ok)}
+.gang-rueck.fe{background:var(--tipp-f);border:1px solid var(--tipp-r);color:var(--tipp)}
+.konten.tipp-konten{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (min-width:640px){.konten.tipp-konten{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}}
+.tk-seiten{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.tk-seite{min-width:0;min-height:112px;border:0;background:transparent;padding:6px 5px 24px;text-align:left;position:relative;cursor:pointer;font:400 13px/1.3 var(--f-vw);color:var(--vw-anth)}
+.tk-seite.s{border-right:2.5px solid var(--vw-anth)}
+.tk-seite:active{background:var(--auswahl)}
+.tk-seite[aria-disabled="true"]{cursor:default}
+.tk-seite .kz{position:absolute;bottom:4px;left:0;right:0;text-align:center;font:600 11px/1 var(--f-text);color:var(--meta);text-transform:uppercase;letter-spacing:.05em}
+.tk-e{display:block;overflow-wrap:anywhere;margin-bottom:4px;border-radius:4px;padding:1px 3px}
+.tk-e b{font-weight:600}
+.tk-e em{display:block;font-style:normal;font-variant-numeric:tabular-nums}
+.tk-e.neu{background:var(--ge);color:var(--nacht)}
+.tk-e.neu.ok{background:var(--ok-f);color:var(--ok)}
+.tk-e.neu.fe{background:#FDECEC;color:#9B1C1C;outline:1px solid #E5A3A3}
+.tk-abschluss{display:grid;gap:6px;padding:8px;border-top:1px solid var(--vw-linie);background:#FFFFFF}
+.tk-abschluss label{display:grid;grid-template-columns:minmax(0,1fr);gap:3px;font:600 13px/1.2 var(--f-text);color:var(--text)}
+.tk-abschluss .feld{display:flex;width:100%}.tk-abschluss .feld input{min-height:42px;font-size:16px}
+
 /* ===== Eingaben im EBBK-Stil ===== */
 .feld{position:relative;display:inline-flex;align-items:center;max-width:100%;min-width:0}
 .feld input{min-height:48px;border:1.5px solid var(--bedien);border-radius:10px;background:var(--karte);padding:6px 10px;width:100%;font:400 16px/1.2 var(--f-text);font-variant-numeric:tabular-nums;text-align:right;min-width:0;color:var(--titel)}
@@ -656,19 +712,58 @@ let _uid = 0; const uid = p => (p || "f") + (++_uid);
 const SEL_WERT = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value");
 const SEL_AUS = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "disabled");
 function auswahl(sel, o = {}){
-  const anz = h("span", { class: "auswahl-anzeige leer", "aria-hidden": "true" });
+  const anz = h("button", { type: "button", class: "auswahl-anzeige leer" });
+  sel.classList.add("versteckt"); sel.setAttribute("tabindex", "-1"); sel.setAttribute("aria-hidden", "true");
   const w = h("span", { class: "auswahl" + (o.kurz ? " kurz" : "") }, anz, sel);
   const sync = () => {
     const op = sel.options[sel.selectedIndex];
+    const leer = !SEL_WERT.get.call(sel);
     anz.textContent = op ? op.textContent : "";
-    anz.classList.toggle("leer", !SEL_WERT.get.call(sel));
+    anz.classList.toggle("leer", leer);
+    anz.disabled = SEL_AUS.get.call(sel);
+    anz.setAttribute("aria-label", (sel.getAttribute("aria-label") || "Auswahl") + ": " + (leer ? "noch leer, tippen zum Wählen" : op.textContent));
     w.classList.toggle("gesperrt", SEL_AUS.get.call(sel));
   };
+  anz.addEventListener("click", () => { if (!SEL_AUS.get.call(sel)) oeffneBlatt(sel); });
   Object.defineProperty(sel, "value", { configurable: true, get(){ return SEL_WERT.get.call(this); }, set(v){ SEL_WERT.set.call(this, v); sync(); } });
   Object.defineProperty(sel, "disabled", { configurable: true, get(){ return SEL_AUS.get.call(this); }, set(v){ SEL_AUS.set.call(this, v); sync(); } });
   sel.addEventListener("change", sync); sel.addEventListener("input", sync);
-  sel._wrap = w; sync();
+  sel._wrap = w; sel._knopf = anz; sync();
   return w;
+}
+/* Auswahlblatt: große Kacheln zum Antippen. */
+let _blatt = null;
+function oeffneBlatt(sel){
+  if (!_blatt){
+    _blatt = h("dialog", { class: "blatt", "aria-labelledby": "blatt-titel" });
+    _blatt.addEventListener("click", e => { if (e.target === _blatt) _blatt.close(); });
+    _blatt.addEventListener("close", () => { const s = _blatt._sel; if (s && s._knopf && document.contains(s._knopf) && !_blatt._weiter) s._knopf.focus({ preventScroll: true }); });
+    document.body.append(_blatt);
+  }
+  const d = _blatt; d._sel = sel; d._weiter = false;
+  const titel = sel.getAttribute("aria-label") || "Auswahl";
+  const ops = [...sel.options].filter(x => x.value !== "");
+  const istKonto = ops.length > 2 && ops.every(x => KON[x.value]);
+  const kurz = ops.every(x => x.textContent.length <= 14);
+  const weich = s => s.replace("Bankverbindlichkeiten", "Bank\u00ADverbindlich\u00ADkeiten").replace("Geschäftsausstattung", "Geschäfts\u00ADausstattung");
+  const knopf = x => h("button", { type: "button", class: "blatt-wahl", "aria-pressed": sel.value === x.value ? "true" : "false", onclick: () => waehle(x.value) }, weich(x.textContent));
+  const waehle = v => {
+    sel.value = v; sel.dispatchEvent(new Event("input", { bubbles: true })); sel.dispatchEvent(new Event("change", { bubbles: true }));
+    /* Im Buchungssatz geht es direkt mit dem nächsten leeren Feld derselben Zeile weiter */
+    const zeile = sel.closest(".bsatz-zeile");
+    const naechste = zeile && v ? [...zeile.querySelectorAll("select")].find(s => s !== sel && !s.value && !s.disabled) : null;
+    d._weiter = !!naechste; d.close();
+    if (naechste) setTimeout(() => oeffneBlatt(naechste), 60);
+  };
+  const inhalt = h("div", { class: "blatt-inhalt" });
+  /* Konten in der Reihenfolge der Kontenliste, ohne Überschrift Aktiv oder Passiv. Das wäre sonst ein Hinweis auf die Lösung. */
+  if (istKonto) inhalt.append(h("div", { class: "blatt-liste sp2" }, ops.map(knopf)));
+  else inhalt.append(h("div", { class: "blatt-liste" + (kurz ? " sp2" : "") }, ops.map(knopf)));
+  if (sel.value) inhalt.append(h("button", { type: "button", class: "blatt-leeren", onclick: () => waehle("") }, "Auswahl leeren"));
+  d.replaceChildren(h("div", { class: "blatt-kopf" }, h("b", { id: "blatt-titel" }, titel), h("button", { type: "button", class: "blatt-zu", onclick: () => d.close() }, "Schließen")), inhalt);
+  if (typeof d.showModal === "function"){ if (!d.open) d.showModal(); } else d.setAttribute("open", "");
+  const erste = d.querySelector('.blatt-wahl[aria-pressed="true"]') || d.querySelector(".blatt-wahl");
+  if (erste) erste.focus({ preventScroll: true });
 }
 function auswahlListe(label, opts, ph, o = {}){
   const s = h("select", { "aria-label": label, id: o.id || uid("s") }, h("option", { value: "" }, ph || "wählen"), opts.map(x => h("option", { value: x.v }, x.t)));
@@ -1659,28 +1754,185 @@ T.regeln = (R, o = {}) => {
   return t;
 };
 
-/* ---------------- Konten als Formular ---------------- */
-function kontenFormulare(t, G, cfg){
-  const felder = {};
-  const labs = ["AB", ...G.gvs.map(g => String(g.nr))].concat(cfg.mitSB ? ["SB"] : []);
-  const zeilen = Math.min(6, (cfg.mitSB ? G.zeilen : G.zeilenOhne) + 1);
-  const n = G.konten.length;
-  const gruppe = (titel, ks) => {
-    const box = h("div", { class: "konten" });
-    for (const k of ks){
-      const soll = cfg.mitSB ? G.konto[k] : G.ohneSB[k];
-      const f = new TKontoFeld(k, soll, { labs, gegen: G.konten, zeilen, summe: cfg.mitSB ? G.summe[k] : null, typ: cfg.typ, g: (cfg.gKonten || n) / n });
-      felder[k] = f; box.append(t.f(f));
+/* ---------------- Konten zum Antippen: ein Schritt nach dem anderen ---------------- */
+let GEN_GP = false; /* true, solange ein Teil der Generalprobe erzeugt wird. Dort gibt es keine Prüfung je Schritt. */
+class GangTipp {
+  constructor(t, G, cfg){
+    this.G = G; this.cfg = cfg; this.gp = GEN_GP; this.zu = false; this.geloest = false;
+    this.schritte = ["AB", ...G.gvs.map((_, i) => i)].concat(cfg.mitSB ? ["SB"] : []);
+    this.i = 0; this.geprueft = null;
+    this.st = { ab: {}, fall: G.gvs.map(() => ({ S: [], H: [] })), sb: {} };
+    this.felder = {};
+    const labs = ["AB", ...G.gvs.map(g => String(g.nr))].concat(cfg.mitSB ? ["SB"] : []);
+    const n = G.konten.length;
+    this.chips = h("div", { class: "gang-schritte", role: "group", "aria-label": "Schritte" });
+    this.chipEl = this.schritte.map((s, i) => { const b = h("button", { type: "button", class: "gang-schritt", onclick: () => this.geh(i) }, s === "AB" ? "AB" : s === "SB" ? "Abschluss" : "Fall " + G.gvs[s].nr); this.chips.append(b); return b; });
+    this.fallEl = h("div", { class: "gang-fall", "aria-live": "polite" });
+    this.kZur = h("button", { type: "button", onclick: () => this.geh(this.i - 1) }, "Zurück");
+    this.kPruef = h("button", { type: "button", class: "pruef", onclick: () => this.pruefeSchritt() }, "Schritt prüfen");
+    this.kWeiter = h("button", { type: "button", onclick: () => this.geh(this.i + 1) }, "Weiter");
+    this.rueck = h("div", { "aria-live": "polite" });
+    const steuer = h("div", { class: "gang-steuer" }, this.chips, this.fallEl);
+    const knoepfe = h("div", { class: "gang-knoepfe" }, this.kZur, this.gp ? null : this.kPruef, this.kWeiter);
+    const box = h("div", { class: "konten tipp-konten" });
+    for (const k of G.konten){
+      const f = new KontoTipp(this, k, { labs, summe: cfg.mitSB ? G.summe[k] : null, typ: cfg.typ, g: (cfg.gKonten || n) / n });
+      f.sollE = cfg.mitSB ? G.konto[k] : G.ohneSB[k];
+      this.felder[k] = f; box.append(t.f(f));
     }
-    return [h("h4", { class: "konten-titel" }, titel), box];
-  };
-  t.inhalt.append(h("p", { class: "leise", style: "margin-top:12px" }, "So trägst du ein: Wähle in jeder Zeile den Eintrag (AB, Nummer" + (cfg.mitSB ? " oder SB" : "") + "). Bei einer Buchung wählst du das Gegenkonto. Dann folgt der Betrag. Leere Zeilen bleiben leer."));
-  const nav = h("nav", { class: "sprungleiste", "aria-label": "Springe zu einem Konto" }, h("span", null, "Springe zu:"));
-  t.inhalt.append(nav);
-  t.inhalt.append(...gruppe("Aktive Bestandskonten", G.aktiv), ...gruppe("Passive Bestandskonten", G.passiv));
-  for (const k of G.konten) nav.append(sprungLink(felder[k].el.id, kurzK(k)));
-  t.sprungNav = nav;
-  return felder;
+    t.inhalt.append(h("p", { class: "leise", style: "margin-top:12px" }, "So geht es: Tippe im Konto auf Soll oder Haben. Nummer, Gegenkonto und Betrag setzt die Seite ein. Nochmal tippen löscht den Eintrag."), steuer, knoepfe, this.rueck, box);
+    t.sprungNav = h("nav");
+    this.zeichne();
+  }
+  aktiv(){ return this.schritte[this.i]; }
+  geh(i){ if (i < 0 || i >= this.schritte.length) return; this.i = i; this.geprueft = null; this.rueck.replaceChildren(); this.zeichne(); this.chipEl[i].scrollIntoView({ block: "nearest", inline: "nearest" }); }
+  tippe(k, sd){
+    if (this.zu) return;
+    const s = this.aktiv(); this.geprueft = null; this.rueck.replaceChildren();
+    if (s === "AB"){ this.st.ab[k] = this.st.ab[k] === sd ? null : sd; }
+    else if (s === "SB"){ this.st.sb[k] = this.st.sb[k] === sd ? null : sd; }
+    else {
+      const f = this.st.fall[s], gv = this.G.gvs[s], ander = sd === "S" ? "H" : "S";
+      f[ander] = f[ander].filter(x => x !== k);
+      if (f[sd].includes(k)) f[sd] = f[sd].filter(x => x !== k);
+      else if (gv.zus) f[sd].push(k);
+      else f[sd] = [k];
+    }
+    this.zeichne();
+  }
+  /* Einträge eines Kontos aus den Tipps. Betrag: einfacher Fall immer der Fallbetrag, beim zusammengesetzten Fall nur bei einem passenden Kontenpaar. */
+  eintraege(k){
+    const e = { S: [], H: [] };
+    if (this.st.ab[k]) e[this.st.ab[k]].push({ lab: "AB", geg: "", b: this.G.ab[k], schritt: "AB" });
+    this.G.gvs.forEach((gv, i) => {
+      const f = this.st.fall[i];
+      if (!f.S.includes(k) && !f.H.includes(k)) return;
+      const einfach = f.S.length === 1 && f.H.length === 1;
+      const betrag = (s, hb) => { const p = gv.paare.find(x => x[0] === s && x[1] === hb); return p ? p[2] : einfach && !gv.zus ? gv.b : NaN; };
+      if (f.S.includes(k)){ if (!f.H.length) e.S.push({ lab: String(gv.nr), geg: "", b: NaN, schritt: i, offen: true }); for (const hb of f.H) e.S.push({ lab: String(gv.nr), geg: hb, b: betrag(k, hb), schritt: i }); }
+      if (f.H.includes(k)){ if (!f.S.length) e.H.push({ lab: String(gv.nr), geg: "", b: NaN, schritt: i, offen: true }); for (const s of f.S) e.H.push({ lab: String(gv.nr), geg: s, b: betrag(s, k), schritt: i }); }
+    });
+    if (this.cfg.mitSB && this.st.sb[k]){ const kt = this.felder[k]; e[this.st.sb[k]].push({ lab: "SB", geg: "", b: kt ? zahl(kt.sbIn.value) : NaN, roh: kt ? kt.sbIn.value.trim() : "", schritt: "SB" }); }
+    return e;
+  }
+  istRichtig(k, sd, e){ const soll = this.felder[k].sollE[sd]; return soll.some(x => TKontoFeld.key(x) === TKontoFeld.key(e)); }
+  zeichne(){
+    const s = this.aktiv(), G = this.G;
+    this.chipEl.forEach((b, i) => {
+      const x = this.schritte[i];
+      const gesetzt = x === "AB" ? G.konten.some(k => this.st.ab[k]) : x === "SB" ? G.konten.some(k => this.st.sb[k]) : (this.st.fall[x].S.length + this.st.fall[x].H.length) > 0;
+      b.classList.toggle("gesetzt", gesetzt);
+      if (i === this.i) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current");
+    });
+    let frage;
+    if (s === "AB"){
+      this.fallEl.replaceChildren(h("b", null, "Konten eröffnen. "), "Die Anfangsbestände stehen in der Eröffnungsbilanz.");
+      frage = "Tippe bei jedem Konto die Seite, auf der der Anfangsbestand steht.";
+    } else if (s === "SB"){
+      this.fallEl.replaceChildren(h("b", null, "Konten abschließen. "), "Rechne für jedes Konto den Saldo aus.");
+      frage = "Tippe bei jedem Konto die Seite für den Schlussbestand. Trag darunter den Schlussbestand und die Summe ein.";
+    } else {
+      const gv = G.gvs[s], f = this.st.fall[s];
+      this.fallEl.replaceChildren(h("b", null, "Fall " + gv.nr + ": "), gv.text + " ", h("span", { class: "betrag" }, "(" + eu(gv.b) + ")"));
+      frage = !f.S.length && !f.H.length ? "Tippe alle Seiten an, auf denen gebucht wird." : !f.S.length ? "Jetzt fehlt noch die Soll-Seite des Gegenkontos." : !f.H.length ? "Jetzt fehlt noch die Haben-Seite des Gegenkontos." : "Soll und Haben sind gesetzt." + (this.gp ? " Weiter zum nächsten Schritt." : " Prüfe den Schritt oder geh weiter.");
+    }
+    this.fallEl.append(h("div", { class: "gang-frage" }, frage));
+    this.kZur.disabled = this.i === 0; this.kWeiter.disabled = this.i === this.schritte.length - 1;
+    this.kPruef.disabled = this.zu;
+    for (const k of G.konten) this.felder[k].zeichne();
+  }
+  schrittFehler(){
+    const s = this.aktiv(), G = this.G, falsch = [];
+    if (s === "AB"){ for (const k of G.konten) if (this.st.ab[k] !== (istAktiv(k) ? "S" : "H")) falsch.push(kurzK(k)); return { falsch, text: falsch.length ? "! Prüfe den Anfangsbestand bei " + falsch.join(", ") + ". Aktivkonto im Soll, Passivkonto im Haben." : "✓ Alle Anfangsbestände stehen richtig." }; }
+    if (s === "SB"){
+      for (const k of G.konten){ const kt = this.felder[k]; const seite = G.konto[k].S.some(e => e.lab === "SB") ? "S" : "H"; if (this.st.sb[k] !== seite || Math.abs(zahl(kt.sbIn.value) - G.sb[k]) >= .005 || Math.abs(zahl(kt.sumIn.value) - G.summe[k]) >= .005) falsch.push(kurzK(k)); }
+      return { falsch, text: falsch.length ? "! Prüfe den Abschluss bei " + falsch.join(", ") + ". Der SB steht auf der kleineren Seite." : "✓ Alle Konten sind richtig abgeschlossen." };
+    }
+    const gv = G.gvs[s], f = this.st.fall[s];
+    const gleich = (a, b) => a.length === b.length && a.every(x => b.includes(x));
+    const sOk = gleich(f.S, gv.s.map(x => x[0])), hOk = gleich(f.H, gv.h.map(x => x[0]));
+    if (sOk && hOk) return { falsch, text: "✓ Richtig gebucht." };
+    falsch.push("x");
+    return { falsch, text: "! " + (sOk ? "Das Soll stimmt. " : "Das Soll stimmt noch nicht. ") + (hOk ? "Das Haben stimmt." : "Das Haben stimmt noch nicht.") };
+  }
+  pruefeSchritt(){
+    if (this.zu) return;
+    const r = this.schrittFehler();
+    this.geprueft = this.aktiv();
+    this.rueck.replaceChildren(h("div", { class: "gang-rueck " + (r.falsch.length ? "fe" : "ok") }, r.text));
+    this.zeichne();
+  }
+  setzeLoesung(){
+    const G = this.G;
+    for (const k of G.konten){ this.st.ab[k] = istAktiv(k) ? "S" : "H"; }
+    G.gvs.forEach((gv, i) => { this.st.fall[i] = { S: gv.s.map(x => x[0]), H: gv.h.map(x => x[0]) }; });
+    if (this.cfg.mitSB) for (const k of G.konten){ this.st.sb[k] = G.konto[k].S.some(e => e.lab === "SB") ? "S" : "H"; this.felder[k].sbIn.value = eur(G.sb[k]); this.felder[k].sumIn.value = eur(G.summe[k]); }
+  }
+}
+class KontoTipp extends Feld {
+  constructor(ctrl, k, cfg){
+    super(cfg); this.ctrl = ctrl; this.k = k; this.cfg = cfg;
+    this.seiten = {};
+    const wrap = h("div", { class: "tk-seiten" });
+    for (const sd of ["S", "H"]){
+      const b = h("button", { type: "button", class: "tk-seite " + (sd === "S" ? "s" : "h"), onclick: () => ctrl.tippe(k, sd) });
+      this.seiten[sd] = b; wrap.append(b);
+    }
+    const kopf = h("div", { class: "tkonto-kopf" }, h("span", null, kurzK(k)), cfg.typ ? h("span", { class: "art" }, istAktiv(k) ? "Aktivkonto" : "Passivkonto") : null, h("span", { class: "marke-k", "aria-hidden": "true" }));
+    this.el = h("div", { class: "tkonto", id: uid("konto"), tabindex: "-1", role: "group", "aria-label": "Konto " + nameK(k) }, kopf, wrap);
+    this.sprung = { id: this.el.id, text: "Zum Konto " + nameK(k) };
+    if (cfg.summe != null){
+      this.sbIn = h("input", { type: "text", inputmode: "decimal", autocomplete: "off", "aria-label": nameK(k) + ", Schlussbestand in Euro" });
+      this.sumIn = h("input", { type: "text", inputmode: "decimal", autocomplete: "off", "aria-label": nameK(k) + ", Summe beider Seiten in Euro" });
+      this.inputs.push(this.sbIn, this.sumIn);
+      for (const i of [this.sbIn, this.sumIn]) i.addEventListener("input", () => { ctrl.geprueft = null; this.zeichne(); });
+      this.abEl = h("div", { class: "tk-abschluss" }, h("label", null, "Schlussbestand (SB)", h("span", { class: "feld eur" }, this.sbIn)), h("label", null, "Summe beider Seiten", h("span", { class: "feld eur" }, this.sumIn)));
+      this.el.append(this.abEl);
+    }
+    this.diagEl = h("div", { class: "tdiag", "aria-live": "polite" });
+    this.el.append(this.diagEl);
+  }
+  zeichne(){
+    const c = this.ctrl, s = c.aktiv(), e = c.eintraege(this.k);
+    for (const sd of ["S", "H"]){
+      const b = this.seiten[sd];
+      const teile = e[sd].map(x => {
+        const neu = x.schritt === s;
+        let kl = "tk-e" + (neu ? " neu" : "");
+        if (neu && c.geprueft === s){ const r = typeof x.schritt === "number" ? c.G.gvs[x.schritt][sd === "S" ? "s" : "h"].some(p => p[0] === this.k) : c.istRichtig(this.k, sd, x); kl += r ? " ok" : " fe"; }
+        const verdeckt = typeof x.schritt === "number" && c.G.gvs[x.schritt].zus && !(c.zu || c.geprueft === x.schritt);
+        const betrag = verdeckt ? "…" : Number.isFinite(x.b) ? tsd(x.b) : x.lab === "SB" && x.roh ? x.roh : "…";
+        return h("span", { class: kl }, h("b", null, x.lab), x.geg ? " " + kurzK(x.geg) : x.offen ? " …" : "", h("em", null, betrag));
+      });
+      b.replaceChildren(...teile, h("span", { class: "kz", "aria-hidden": "true" }, sd === "S" ? "Soll" : "Haben"));
+      b.setAttribute("aria-label", nameK(this.k) + ", " + (sd === "S" ? "Soll" : "Haben") + "-Seite" + (e[sd].length ? ": " + e[sd].map(x => x.lab + (x.geg ? " " + kurzK(x.geg) : "") + (Number.isFinite(x.b) && !(typeof x.schritt === "number" && c.G.gvs[x.schritt].zus && !(c.zu || c.geprueft === x.schritt)) ? " " + eu(x.b) : "")).join(", ") : ", leer"));
+      b.setAttribute("aria-disabled", c.zu ? "true" : "false");
+    }
+    if (this.abEl) this.abEl.hidden = !(s === "SB" || c.zu || this.sbIn.value || this.sumIn.value);
+  }
+  lese(sd){ return this.ctrl.eintraege(this.k)[sd].map(x => ({ lab: x.lab, geg: x.geg, b: x.b, roh: "x" })); }
+  vergleich(){ return TKontoFeld.prototype.vergleich.call(this); }
+  leer(){ const e = this.ctrl.eintraege(this.k); return !e.S.length && !e.H.length && !(this.sbIn && (this.sbIn.value || this.sumIn.value)); }
+  ok(){ return this.vergleich().ok; }
+  anteil(){ return this.vergleich().anteil; }
+  tipp(){ const v = this.vergleich(); return v.meld.length ? "Konto " + nameK(this.k) + ": " + v.meld[0] : ""; }
+  markiere(st){
+    super.markiere(st);
+    if (st === "falsch" && !this.ctrl.geloest){ const v = this.vergleich(); this.diagEl.replaceChildren(h("b", null, "! Tipp: "), v.meld.slice(0, 3).join(" ")); this.diagEl.classList.add("sichtbar"); }
+    else this.diagEl.classList.remove("sichtbar");
+  }
+  zeigeLoesung(){
+    const war = this.ok();
+    if (!this.ctrl.geloest){ this.ctrl.setzeLoesung(); this.ctrl.geloest = true; }
+    if (!war){ this.gezeigt(); this.diagEl.classList.remove("sichtbar"); }
+    this.sperre();
+  }
+  sperre(){ this.ctrl.zu = true; if (this.sbIn){ this.sbIn.readOnly = true; this.sumIn.readOnly = true; } this.ctrl.zeichne(); }
+  fuelleRichtig(){ this.ctrl.setzeLoesung(); this.ctrl.zeichne(); }
+  fuelleFalsch(){ this.ctrl.setzeLoesung(); this.ctrl.st.ab[this.k] = istAktiv(this.k) ? "H" : "S"; this.ctrl.zeichne(); }
+}
+function kontenFormulare(t, G, cfg){
+  return new GangTipp(t, G, cfg).felder;
 }
 function sprungLink(id, text){
   return h("a", { class: "sprung", href: "#" + id, onclick: e => { e.preventDefault(); const z = document.getElementById(id); if (z){ z.scrollIntoView({ block: "start" }); z.focus({ preventScroll: true }); } } }, text);
@@ -2862,7 +3114,7 @@ ${N_REGELN}
 <dt>Konten und erlaubte Kurzformen</dt><dd>${KURZFORMEN}</dd></dl>` }
 ];
 const STUFEN = { G: { n: "Grundlagen", s: 1, k: "mit Hilfen", info: "Grundlagen: einzelne Schritte mit Hilfen. Gut zum Einstieg und zum Wiederholen." },
-  K: { n: "Klausurniveau", s: 2, k: "wie in der Klausur", info: "Klausurniveau: Umfang und Form wie in der Klausur, ohne Hilfen. Nach einem Fehler gibt es einen Tipp." },
+  K: { n: "Klausurniveau", s: 2, k: "wie in der Klausur", info: "Klausurniveau: Umfang und Form wie in der Klausur, ohne Hilfetexte. Nach einem Fehler gibt es einen Tipp." },
   P: { n: "Profi", s: 3, k: "etwas kniffliger", info: "Profi: gemischte und etwas kniffligere Fälle. Fair, ohne Fallen. Manche Aufgaben haben einen Richtwert für die Zeit." } };
 const nr2 = n => String(n).padStart(2, "0");
 const symbol = s => h("span", { class: "stufe-sym", "data-s": String(STUFEN[s].s), "aria-hidden": "true" }, h("i"), h("i"), h("i"));
@@ -3064,7 +3316,7 @@ class Lauf {
     this.el = h("div", null, art, this.rm);
     if (o.uhr && this.uhrEl) startUhr(this.uhrEl, o.uhr);
   }
-  leerZahl(){ return this.felder.filter(f => f instanceof WahlFeld ? f.sel.size === 0 : f instanceof FolgeFeld ? f.seq.length === 0 : f.inputs.every(i => !i.value)).length; }
+  leerZahl(){ return this.felder.filter(f => f.leer ? f.leer() : f instanceof WahlFeld ? f.sel.size === 0 : f instanceof FolgeFeld ? f.seq.length === 0 : f.inputs.every(i => !i.value)).length; }
   async klick(){
     if (this.fertig){ this.o.weiter(); return; }
     const leer = this.leerZahl();
@@ -3156,7 +3408,7 @@ const GP_TEILE = [
 ];
 const GP_AUFGABEN = { 1: "Inventar und Bilanz", 2: "Buchen auf Bestandskonten", 3: "Inventur", 4: "Buchungssätze und Werteveränderungen" };
 const GP_PUNKTE = { 1: 17, 2: 15, 3: 25, 4: 23 };
-function gpErzeuge(s, R){ const t = s.f(R); if (s.p) t.punkte = s.p; return t; }
+function gpErzeuge(s, R){ GEN_GP = true; let t; try { t = s.f(R); } finally { GEN_GP = false; } if (s.p) t.punkte = s.p; return t; }
 const NOTEN = [["1+", 96], ["1", 92], ["1 minus", 87], ["2+", 82], ["2", 78], ["2 minus", 73], ["3+", 68], ["3", 64], ["3 minus", 59], ["4+", 54], ["4", 50], ["4 minus", 45], ["5+", 36], ["5", 28], ["5 minus", 20]];
 const grenzePunkte = (proz, max) => Math.floor((proz * max * 2 + 99) / 100) / 2;
 function note(p, max){ for (const [n, g] of NOTEN) if (p >= grenzePunkte(g, max)) return n; return "6"; }
