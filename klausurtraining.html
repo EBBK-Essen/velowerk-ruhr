@@ -196,8 +196,9 @@ dialog p{margin:0 0 16px}
 /* ===== Aufgabenansicht ===== */
 .aufgabenleiste{position:sticky;top:0;z-index:30;background:var(--db);color:#FFFFFF}
 .leiste-innen{max-width:1040px;margin:0 auto;height:var(--leiste-h);display:flex;align-items:center;gap:8px;padding:0 8px 0 4px}
-.zurueck{flex:none;width:48px;height:48px;display:grid;place-items:center;border:0;background:none;color:#FFFFFF;cursor:pointer;border-radius:10px}
+.zurueck{flex:none;min-width:48px;height:48px;padding:0 8px 0 4px;display:flex;align-items:center;justify-content:center;border:0;background:none;color:#FFFFFF;cursor:pointer;border-radius:10px}
 .zurueck svg{width:24px;height:24px}
+.zurueck .zurueck-wort{font-size:14px;font-weight:600;margin-left:2px;white-space:nowrap}
 .leiste-titel{min-width:0;flex:1}
 .leiste-titel b{display:block;font:600 17px/1.15 var(--f-titel);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .leiste-titel span{display:block;font:400 12px/1.25 var(--f-mono);color:var(--hb);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -3170,7 +3171,7 @@ function startUhr(el, minuten, start = Date.now(), kurz){
 function aufgabenleiste(titel, unter, rechts){
   return h("div", { class: "aufgabenleiste auf-dunkel" },
     h("div", { class: "leiste-innen" },
-      h("button", { class: "zurueck", type: "button", "aria-label": "Zurück zu allen Bereichen", onclick: () => zurStart() }, svg(PFEIL_L)),
+      h("button", { class: "zurueck", type: "button", "aria-label": "Zurück zu allen Bereichen", onclick: () => zurStart() }, svg(PFEIL_L), h("span", { class: "zurueck-wort", "aria-hidden": "true" }, "Übersicht")),
       h("div", { class: "leiste-titel" }, h("b", null, titel), h("span", null, unter)), rechts || null),
     h("div", { class: "streifen auf-blau", "aria-hidden": "true", style: "height:4px" }, h("i"), h("i"), h("i"), h("i")));
 }
@@ -3311,7 +3312,7 @@ class Lauf {
     });
     this.rm = h("div", { class: "rueckmeldung", "aria-live": "polite", tabindex: "-1" });
     this.kPruefen = h("button", { type: "button", class: "knopf knopf-gelb", onclick: () => this.klick() }, o.gp ? "Abgeben" : "Prüfen");
-    this.kZweit = h("button", { type: "button", class: "knopf knopf-rand", onclick: () => o.zweit ? o.zweit() : o.weiter() }, o.zweitText || "Neue Aufgabe");
+    this.kZweit = h("button", { type: "button", class: "knopf knopf-rand", onclick: () => o.zweit ? o.zweit() : o.weiter() }, o.zweitText || "Überspringen");
     this.leiste = aktionsleiste(this.kPruefen, this.kZweit);
     this.el = h("div", null, art, this.rm);
     if (o.uhr && this.uhrEl) startUhr(this.uhrEl, o.uhr);
@@ -3322,8 +3323,8 @@ class Lauf {
     const leer = this.leerZahl();
     if (leer === this.felder.length){
       /* Ganz leer: kein Versuch wird verbraucht */
-      if (this.o.gp) await bestaetige("Noch nichts eingetragen", "Trag zuerst etwas ein.", "Abgeben", "Zurück", true);
-      else this.meldung("tipp", "!", h("p", null, h("b", null, "Trag zuerst etwas ein.")));
+      if (this.o.gp){ if (await bestaetige("Teilaufgabe überspringen?", "Du hast noch nichts eingetragen. Diese Teilaufgabe zählt dann 0 Punkte.", "Überspringen", "Zurück")) this.abgeben(); }
+      else this.meldung("tipp", "!", h("p", null, h("b", null, "Trag zuerst etwas ein."), " Oder tippe auf Überspringen."));
       return;
     }
     if (!this.o.gp) return this.pruefen();
@@ -3438,8 +3439,8 @@ function gpTeil(){
   const erreicht = GP.p.reduce((a, x) => a + (x || 0), 0);
   const uhr = h("span", { class: "leiste-uhr", "aria-label": "Bearbeitungszeit" });
   const lauf = new Lauf([teil], { gp: true, titel: "Aufgabe " + s.a + " " + s.t + ") " + s.titel, typ: "Generalprobe · Teil " + (GP.i + 1) + " von " + GP_TEILE.length, punkte: teil.punkte + " Punkte", letzter: GP.i === GP_TEILE.length - 1,
-    zweitText: "Abbrechen",
-    zweit: async () => { if (await bestaetige("Generalprobe abbrechen?", "Dein Stand in dieser Generalprobe geht verloren.", "Abbrechen", "Zurück")){ GP = null; location.hash = "#/"; } },
+    zweitText: "Überspringen",
+    zweit: async () => { if (lauf.fertig){ lauf.o.weiter(); return; } if (await bestaetige("Teilaufgabe überspringen?", "Diese Teilaufgabe zählt 0 Punkte. Was du schon eingetragen hast, wird nicht gewertet.", "Überspringen", "Zurück")){ lauf.felder.forEach(f => f.sperre && f.sperre()); GP.p[GP.i] = 0; lauf.o.weiter(); } },
     fertig: p => { GP.p[GP.i] = p; },
     weiter: () => { GP.i++; zeigeGP(); window.scrollTo(0, 0); const t = document.getElementById("seitentitel"); if (t) t.focus({ preventScroll: true }); } });
   const main = h("main", { id: "inhalt", class: "aufgabe-main", tabindex: "-1" },
