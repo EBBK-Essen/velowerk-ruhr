@@ -238,3 +238,18 @@ Unter jedem Diagramm steht die Tabelle unter „Daten anzeigen“.
    oder die Liste der Abweichungen.
 
 Der Ordner `werkzeug/ausgabe/` ist nur eine Arbeitskopie und muss nicht hochgeladen werden.
+
+## 12. Englische Fassung (seit Dezember 2026)
+
+Den Firmenauftritt gibt es zusätzlich auf Englisch, für den Englischunterricht (Niveau B2, britisches Englisch). Die Unterrichtsseiten für BWR und VWL bleiben nur deutsch.
+
+- Die englischen Seiten liegen im Ordner `en/` unter **demselben Dateinamen** wie die deutschen: `index`, `ueber-uns`, `produkte`, `preisliste`, `team`, `nachhaltigkeit`, `news`, `karriere`, `kontakt`, `impressum`, `datenschutz`.
+- Oben rechts im Kopf steht auf jeder Seite der Umschalter mit Flaggen (`<nav class="sprache">`). Er führt zur gleichen Seite in der anderen Sprache. Auf Seiten ohne englische Fassung führt EN zur englischen Startseite.
+- Links von `en/` auf rein deutsche Seiten beginnen mit `../`, tragen `hreflang="de"` und im Text „(German)“.
+- Bilder, Schriften, Skripte und `styles.css` gibt es nur einmal. Die englischen Seiten holen sie mit `../`.
+
+**Wichtig:** Wer auf einer dieser elf Seiten etwas ändert (Preis, Rabatt, Person, Datum, Meldung im Aktuell-Band), ändert die englische Seite mit. Sonst stehen auf beiden Seiten verschiedene Zahlen.
+
+Zahlen auf Englisch: Punkt als Dezimalzeichen, Komma als Tausendertrenner, Euro vorn, Prozent ohne Leerzeichen. Beispiel: 1.299,00 € wird €1,299.00, 9 % wird 9%.
+
+Neue Seite übersetzen: deutsche Seite nach `en/` kopieren, Kopf und Fuß aus `en/index.html` übernehmen, alle Pfade zu Bildern und Dateien mit `../` versehen, Text übersetzen. Danach in allen elf englischen Menüs und in der deutschen Seite den EN-Link auf die neue Datei setzen.

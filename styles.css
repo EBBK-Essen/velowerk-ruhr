@@ -609,3 +609,53 @@ details.daten .tabelle-scroll{margin-top:.7rem}
 
 /* Keine automatische Silbentrennung in Überschriften von Zeitung und Newsroom */
 .zeitung .schlagzeile,.zeitung .unterzeile,.zeitung .kurz h3,.presse-meldung h3,#presse h2{hyphens:manual}
+
+/* ---------- Sprachumschalter DE / EN (seit 08.12.2026) ----------
+   Steht im Kopf hinter dem Menü, außerhalb davon, damit er auch am Handy sichtbar bleibt.
+   Optik und Fokusreihenfolge sind gleich: Logo, Menü, Flaggen ganz rechts.
+   Englische Seiten liegen im Ordner en/ unter gleichem Dateinamen. */
+.sprache{display:flex;align-items:center;gap:.2rem;flex:none}
+.sprache a{
+  display:inline-flex;align-items:center;gap:.4rem;min-height:40px;padding:0 .55rem;
+  border:1.5px solid transparent;border-radius:4px;color:var(--hellstahl);text-decoration:none;
+  font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:.78rem;letter-spacing:.1em;
+}
+.sprache svg{width:22px;height:15px;flex:none;border-radius:2px;box-shadow:0 0 0 1px rgba(255,255,255,.4)}
+.sprache a:hover{background:rgba(255,255,255,.1);color:var(--weiss)}
+/* aktive Sprache: Rahmen Stahl hell auf Anthrazit 4,8 : 1 */
+.sprache a[aria-current]{color:var(--weiss);border-color:var(--stahl-hell)}
+.sprache a:focus-visible{outline:3px solid var(--signal);outline-offset:3px}
+@supports selector(:popover-open){
+@media(max-width:1279.98px){
+  .sprache a{min-height:44px}
+}
+}
+/* schmale Handys: nur Flaggen, Kürzel bleibt für Screenreader */
+@media(max-width:419.98px){
+  .sprache a{padding:0 .5rem;min-width:44px;justify-content:center}
+  .sprache a span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .menue-knopf span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .menue-knopf{padding:0 .7rem}
+  .kopf-inner{gap:.5rem}
+  .brand{flex:none;gap:.5rem}
+  .brand-name{font-size:1.15rem}
+  .sprache{gap:0}
+  .sprache a{min-width:42px;padding:0 .4rem}
+}
+/* sehr schmale Handys: nur die jeweils andere Sprache zeigen */
+@media(max-width:359.98px){.sprache a[aria-current]{display:none}}
+/* Desktop ab 1280 px: Menü und Umschalter teilen sich eine Zeile.
+   Der Kopf wird nie breiter als 1320 px. Deshalb am Desktop nur Flaggen und etwas schmalere Menüpunkte. */
+@media(min-width:1280px){
+  .brand{flex:none}
+  .sprache a{min-height:36px}
+  .kopf-inner{gap:.75rem}
+  nav.haupt{gap:0}
+  nav.haupt a{padding:.45rem .5rem}
+  .sprache{gap:.15rem}
+  .sprache a{padding:0 .4rem}
+  .sprache a span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+}
+/* Hinweis auf Seiten, die es nur auf Deutsch gibt */
+.nur-deutsch{font-size:.8em;color:var(--stahl)}
+@media print{.sprache{display:none !important}}
