@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Productos | Velowerk Ruhr GmbH</title>
+<link rel="stylesheet" href="../styles.css">
+<link rel="icon" type="image/png" sizes="88x88" href="../bilder/logo-88.png">
+<link rel="alternate" hreflang="de" href="../produkte.html">
+<link rel="alternate" hreflang="en" href="../en/produkte.html">
+<link rel="alternate" hreflang="es" href="produkte.html">
+<script src="../menue.js" defer></script>
+<style>
+/* ---- Trennband zwischen Eigenerzeugnisse und Handelswaren ---- */
+.sektionsbruch {
+  background: var(--kohle); /* Kohle statt Anthrazit: Orange-Eyebrow 5,3 : 1 */
+  border-top: 4px solid var(--signal);
+  margin: 3.5rem -1.2rem 0;
+  padding: 1.6rem 1.2rem 1.4rem;
+  color: var(--weiss);
+}
+.sektionsbruch .eyebrow {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: .75rem;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--signal);
+  margin-bottom: .5rem;
+}
+.sektionsbruch h2 {
+  color: var(--weiss);
+  margin-bottom: .3rem;
+  border: none;
+  padding: 0;
+}
+.sektionsbruch p {
+  color: var(--hellstahl);
+  font-size: .95rem;
+  max-width: 60ch;
+  margin-top: .4rem;
+}
+/* ---- Hintergrund Handelswaren-Block ---- */
+.sektion-hw-inhalt {
+  background: var(--hellstahl);
+  margin: 0 -1.2rem;
+  padding: 2rem 1.2rem 2.5rem;
+}
+.sektion-hw-inhalt .produkt {
+  background: var(--weiss);
+}
+.sektion-hw-inhalt .hinweis {
+  background: var(--weiss);
+}
+</style>
+</head>
+<body>
+
+<a class="sprunglink" href="#inhalt">Ir al contenido</a>
+<header class="site">
+  <div class="kopf-inner">
+    <a class="brand" href="index.html">
+      <picture><source type="image/webp" srcset="../bilder/logo-88.webp 88w, ../bilder/logo-176.webp 176w" sizes="44px"><img src="../bilder/logo-88.png" srcset="../bilder/logo-88.png 88w, ../bilder/logo-176.png 176w" sizes="44px" width="44" height="44" alt="Logotipo de Velowerk Ruhr GmbH"></picture>
+      <span class="brand-name">Velowerk <span>Ruhr</span></span>
+    </a>
+    <button type="button" class="menue-knopf" popovertarget="hauptmenue" aria-controls="hauptmenue" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menú</span></button>
+    <nav class="haupt" id="hauptmenue" popover aria-label="Menú principal">
+      <a href="index.html">Inicio</a>
+      <a href="ueber-uns.html">Quiénes somos</a>
+      <a href="produkte.html" class="aktiv" aria-current="page">Productos</a>
+      <a href="preisliste.html">Precios</a>
+      <a href="team.html">Equipo</a>
+      <a href="nachhaltigkeit.html">Sostenibilidad</a>
+      <a href="news.html">Noticias</a>
+      <a href="karriere.html">Empleo</a>
+      <a href="kontakt.html">Contacto</a>
+    </nav>
+    <nav class="sprache" aria-label="Elegir idioma">
+      <a href="../produkte.html" hreflang="de" lang="de" title="Deutsch" aria-label="Deutsch"><svg viewBox="0 0 5 3" aria-hidden="true" preserveAspectRatio="none"><rect width="5" height="1" fill="#000"/><rect y="1" width="5" height="1" fill="#DD0000"/><rect y="2" width="5" height="1" fill="#FFCE00"/></svg><span>DE</span></a>
+      <a href="../en/produkte.html" hreflang="en" lang="en" title="English" aria-label="English"><svg viewBox="0 0 60 30" aria-hidden="true" preserveAspectRatio="xMidYMid slice"><clipPath id="uk-s"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath><rect width="60" height="30" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#uk-s)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></svg><span>EN</span></a>
+      <a href="produkte.html" hreflang="es" lang="es" title="Español" aria-label="Español" aria-current="true"><svg viewBox="0 0 6 4" aria-hidden="true" preserveAspectRatio="none"><rect width="6" height="4" fill="#AA151B"/><rect y="1" width="6" height="2" fill="#F1BF00"/></svg><span>ES</span></a>
+    </nav>
+  </div>
+</header>
+<div class="hero" style="padding:3rem 1.2rem">
+  <div class="hero-inner">
+    <div class="eyebrow">Gama de productos</div>
+    <h1>Nuestra gama</h1>
+    <p class="untertitel">14 modelos de bicicleta de fabricación propia, además de mercaderías y servicios. Todos los precios son precios de venta recomendados, sin IVA.</p>
+  </div>
+</div>
+
+<main id="inhalt">
+
+  <h2 class="kategorie-titel">Bicicletas de ciudad</h2>
+  <div class="produkt-gitter">
+    <div class="produkt"><img src="../bilder/rad-110.jpg" alt="Bicicleta de ciudad, modelo Gruga"><div class="pk"><span class="artnr">Ref. 110</span><h3>City “Gruga”</h3><p>Bicicleta de ciudad cómoda, con cambio interno de 7 velocidades y cuadro bajo de fácil acceso.</p><div class="preis">265,00 € <small>precio rec. sin IVA</small></div></div></div>
+    <div class="produkt"><img src="../bilder/rad-120.jpg" alt="Bicicleta de ciudad, modelo Rü"><div class="pk"><span class="artnr">Ref. 120</span><h3>City “Rü”</h3><p>Bicicleta urbana ligera con transmisión por correa para sus trayectos diarios por la ciudad.</p><div class="preis">295,00 € <small>precio rec. sin IVA</small></div></div></div>
+  </div>
+
+  <h2 class="kategorie-titel">Bicicletas de trekking</h2>
+  <div class="produkt-gitter">
+    <div class="produkt"><img src="../bilder/rad-210.jpg" alt="Bicicleta de trekking, modelo Baldeney"><div class="pk"><span class="artnr">Ref. 210</span><h3>Trekking “Baldeney”</h3><p>Bicicleta polivalente para recorridos más largos. Su nombre viene de nuestra ruta local alrededor del lago Baldeney.</p><div class="preis">345,00 € <small>precio rec. sin IVA</small></div></div></div>
+    <div class="produkt"><img src="../bilder/rad-220.jpg" alt="Bicicleta de trekking, modelo Kettwig"><div class="pk"><span class="artnr">Ref. 220</span><h3>Trekking “Kettwig”</h3><p>Bicicleta de viaje con sistema de portaequipajes y dinamo en el buje para largas distancias.</p><div class="preis">425,00 € <small>precio rec. sin IVA</small></div></div></div>
+  </div>
+
+  <h2 class="kategorie-titel">Bicicletas de montaña</h2>
+  <div class="produkt-gitter">
+    <div class="produkt"><img src="../bilder/rad-310.jpg" alt="Bicicleta de montaña, modelo Schurenbach"><div class="pk"><span class="artnr">Ref. 310</span><h3>MTB “Schurenbach”</h3><p>Rígida (hardtail) para escombreras mineras, bosques y senderos. Robusta y de poco mantenimiento.</p><div class="preis">455,00 € <small>precio rec. sin IVA</small></div></div></div>
+    <div class="produkt"><img src="../bilder/rad-320.jpg" alt="Bicicleta de montaña, modelo Halde Pro"><div class="pk"><span class="artnr">Ref. 320</span><h3>MTB “Halde Pro”</h3><p>Bicicleta de doble suspensión para rutas, con horquilla de suspensión comprada en EE. UU.</p><div class="preis">915,00 € <small>precio rec. sin IVA</small></div></div></div>
+  </div>
+
+  <h2 class="kategorie-titel">Bicicletas de carretera</h2>
+  <div class="produkt-gitter">
+    <div class="produkt"><img src="../bilder/rad-410.jpg" alt="Bicicleta de carretera, modelo Werden"><div class="pk"><span class="artnr">Ref. 410</span><h3>Road “Werden”</h3><p>Bicicleta de carretera de iniciación, de producción en serie, con cuadro de aluminio.</p><div class="preis">1.190,00 € <small>precio rec. sin IVA</small></div></div></div>
+    <div class="produkt"><img src="../bilder/rad-420.jpg" alt="Bicicleta de carretera, modelo Margarethe"><div class="pk"><span class="artnr">Ref. 420</span><h3>Road “Margarethe”</h3><p>Bicicleta de competición profesional de una pequeña serie limitada (50 unidades por serie). Exclusiva y con precisión industrial.</p><div class="preis">2.290,00 € <small>precio rec. sin IVA</small></div></div></div>
+  </div>
+
+  <h2 class="kategorie-titel">Bicicletas infantiles</h2>
+  <div class="produkt-gitter">
+    <div class="produkt"><img src="../bilder/rad-510.jpg" alt="Bicicleta infantil, modelo Flitzer"><div class="pk"><span class="artnr">Ref. 510</span><h3>Kids “Flitzer”</h3><p>Bicicleta de 16 pulgadas para los más pequeños, con freno de contrapedal.</p><div class="preis">195,00 € <small>precio rec. sin IVA</small></div></div></div>
+    <div class="produkt"><img src="../bilder/rad-520.jpg" alt="Bicicleta infantil, modelo Hopser"><div class="pk"><span class="artnr">Ref. 520</span><h3>Kids “Hopser”</h3><p>Bicicleta de 20 pulgadas con cambio de 3 velocidades para ir al colegio.</p><div class="preis">255,00 € <small>precio rec. sin IVA</small></div></div></div>
+  </div>
+
+  <h2 class="kategorie-titel">Bicicletas eléctricas (pedelecs)</h2>
+  <div class="produkt-gitter">
+    <div class="produkt"><img src="../bilder/rad-610.jpg" alt="Bicicleta eléctrica de ciudad, modelo Zollverein"><div class="pk"><span class="artnr">Ref. 610</span><h3>E-City “Zollverein”</h3><p>Pedelec de ciudad cómoda, con motor central y batería de 500 Wh.</p><div class="preis">2.450,00 € <small>precio rec. sin IVA</small></div></div></div>
+    <div class="produkt"><img src="../bilder/rad-620.jpg" alt="Bicicleta eléctrica de montaña, modelo Emscher"><div class="pk"><span class="artnr">Ref. 620</span><h3>E-Trail “Emscher”</h3><p>Bicicleta eléctrica de montaña deportiva para rutas por las escombreras y salidas después del trabajo.</p><div class="preis">2.850,00 € <small>precio rec. sin IVA</small></div></div></div>
+  </div>
+  <p class="bildnachweis">Las fotos de nuestros productos propios están generadas con IA</p>
+
+  <!-- ===== SEPARADOR: MERCADERÍAS ===== -->
+  <div class="sektionsbruch">
+    <div class="eyebrow">Mercancía comprada · Sin fabricación propia</div>
+    <h2>Mercaderías</h2>
+    <p>Accesorios, ropa de nuestra marca propia <i>RuhrPace</i> y nuestra nutrición deportiva <i>RUHRWATT</i>. Las compramos y las revendemos sin modificarlas. Todos los precios son precios de venta recomendados, sin IVA.</p>
+  </div>
+  <div class="sektion-hw-inhalt" id="handelswaren">
+    <div class="produkt-gitter">
+      <div class="produkt"><img src="../bilder/hw-710-helm.jpg" alt="Casco de bicicleta, ref. 710"><div class="pk"><span class="artnr zukauf">Ref. 710</span><h3>Casco de bicicleta</h3><p>Casco de carretera ligero, con ventilación y sistema de ajuste. Ideal para salidas deportivas y para el tráfico de la ciudad. Tallas S a L.</p><div class="preis">49,00 € <small>precio rec. sin IVA</small></div></div></div>
+      <div class="produkt"><img src="../bilder/hw-720-trikot.jpg" alt="Maillot de ciclismo RuhrPace, ref. 720"><div class="pk"><span class="artnr zukauf">Ref. 720</span><h3>Maillot de ciclismo <i>RuhrPace</i></h3><p>Maillot técnico ajustado para mujer, en antracita y naranja, con cremallera y tres bolsillos traseros. Tallas XS a XL.</p><div class="preis">39,00 € <small>precio rec. sin IVA</small></div></div></div>
+      <div class="produkt"><img src="../bilder/hw-721-jacke.jpg" alt="Chaqueta impermeable RuhrPace, ref. 721"><div class="pk"><span class="artnr zukauf">Ref. 721</span><h3>Chaqueta impermeable <i>RuhrPace</i></h3><p>Chaqueta softshell impermeable para hombre. Cortavientos y transpirable, con detalles reflectantes en los puños y el bajo. Tallas S a XXL.</p><div class="preis">69,00 € <small>precio rec. sin IVA</small></div></div></div>
+      <div class="produkt"><img src="../bilder/hw-730-schloss.jpg" alt="Candado plegable, ref. 730"><div class="pk"><span class="artnr zukauf">Ref. 730</span><h3>Candado plegable</h3><p>Candado plegable compacto de 6 eslabones de acero de 8 mm. Seguro y fácil de llevar. Incluye soporte y 2 llaves.</p><div class="preis">35,00 € <small>precio rec. sin IVA</small></div></div></div>
+      <div class="produkt"><img src="../bilder/hw-740-brille.jpg" alt="Gafas de sol deportivas, ref. 740"><div class="pk"><span class="artnr zukauf">Ref. 740</span><h3>Gafas de sol deportivas</h3><p>Gafas deportivas sin montura con lentes intercambiables (tintadas, transparentes, de espejo). Protección UV400, montura ligera de TR90.</p><div class="preis">29,00 € <small>precio rec. sin IVA</small></div></div></div>
+      <div class="produkt"><img src="../bilder/hw-750-werkzeug.jpg" alt="Juego de herramientas, ref. 750"><div class="pk"><span class="artnr zukauf">Ref. 750</span><h3>Juego de herramientas</h3><p>Juego de herramientas de 12 piezas en una bolsa enrollable: llaves Allen, tronchacadenas, desmontables, Torx. Para la carretera y para casa.</p><div class="preis">24,00 € <small>precio rec. sin IVA</small></div></div></div>
+      <div class="produkt"><img src="../bilder/hw-760-pflege.jpg" alt="Kit de mantenimiento, ref. 760"><div class="pk"><span class="artnr zukauf">Ref. 760</span><h3>Kit de mantenimiento</h3><p>Kit de mantenimiento de 3 piezas: lubricante de cadena 100 ml, spray limpiador 200 ml, desengrasante de cadena 100 ml. Para la cadena y el cambio.</p><div class="preis">9,50 € <small>precio rec. sin IVA</small></div></div></div>
+      <div class="produkt"><img src="../bilder/hw-770-energydrink.jpg" alt="Bebida energética RUHRWATT, ref. 770"><div class="pk"><span class="artnr zukauf">Ref. 770</span><h3>Bebida energética <i>RUHRWATT</i></h3><p>Nuestra bebida energética para salidas largas, envasada por Quellwerk Getränke en Hamm. 0 % de azúcar, 15 g de proteína, con cafeína y magnesio. Lata de 250 ml, más 0,25 € de depósito por lata (Pfand).</p><div class="preis">1,25 € <small>precio rec. sin IVA</small></div></div></div>
+      <div class="produkt"><img src="../bilder/hw-771-riegel.jpg" alt="Barrita de proteínas RUHRWATT, ref. 771"><div class="pk"><span class="artnr zukauf">Ref. 771</span><h3>Barrita de proteínas <i>RUHRWATT</i></h3><p>La barrita que acompaña a nuestra bebida energética: cacahuete y caramelo, 20 g de proteína, baja en azúcar. Energía para salidas largas, cabe en cualquier bolsillo del maillot. Barrita de 50 g.</p><div class="preis">1,80 € <small>precio rec. sin IVA</small></div></div></div>
+    </div>
+    <p class="bildnachweis">Las fotos de las mercaderías están generadas con IA</p>
+    <div class="hinweis" style="margin-top:1.2rem">
+      <b>Nota de contabilidad:</b> Al comprar mercaderías, se contabilizan en la <b>cuenta 6080 Gastos por mercaderías (Aufwendungen für Handelswaren)</b> (un gasto). Las existencias aparecen en la <b>cuenta 2280 Mercaderías (Handelswaren)</b>, y los ingresos por ventas en la <b>cuenta 5100 Ingresos por ventas de mercaderías (Umsatzerlöse für Handelswaren)</b>. Esto es distinto de los productos terminados (cuenta 2200) y de las materias primas (cuenta 2000). Las mercaderías salen de la empresa <i>sin cambios</i>: no hay proceso de producción ni se añade valor en la empresa.
+    </div>
+  </div><!-- /.sektion-hw-inhalt -->
+
+  <!-- ===== SERVICIOS ===== -->
+  <section id="dienstleistungen">
+    <h2 class="kategorie-titel">Servicios</h2>
+
+    <!-- Tarjeta grande con foto -->
+    <div class="karte reise-karte">
+      <div class="reise-bild">
+        <img class="reise-mallorca" src="../bilder/dl-mallorca.jpg" srcset="../bilder/dl-mallorca.jpg 1600w, ../bilder/dl-mallorca-4k.jpg 3840w" sizes="(min-width:1100px) 1100px, 100vw" style="object-position:50% 72%" alt="Grupo de ciclistas en la carretera de montaña hacia Sa Calobra, Serra de Tramuntana, Mallorca">
+        <div class="reise-titel">
+          <div class="eyebrow">Agencia de viajes</div>
+          <h3>Viajes guiados en bicicleta</h3>
+        </div>
+      </div>
+      <div class="reise-text">
+        <p>Velowerk organiza viajes guiados de varios días para aficionados al ciclismo, desde el Ruhr hasta los Alpes y Mallorca. Todos los viajes los dirigen guías con experiencia. Se pueden reservar con transporte de equipaje y asistencia en ruta. Si lo desea, puede alquilar bicicletas de nuestra gama.</p>
+        <p class="bildnachweis">Foto generada con IA</p>
+      </div>
+    </div>
+
+    <!-- Cinco tarjetas de viajes -->
+    <div class="produkt-gitter">
+      <div class="karte" style="border-left:4px solid var(--signal)">
+        <span class="artnr akzent">Ref. 950</span>
+        <h3 style="margin-top:.5rem">Mallorca: Serra de Tramuntana ★</h3>
+        <p style="color:var(--stahl);font-size:.88rem;margin-bottom:.6rem">7 días · ida y vuelta desde Palma · nivel medio</p>
+        <p>El destino clásico del ciclismo en España: carreteras de costa, olivares y las curvas de Sa Calobra. El vuelo no está incluido en el precio.</p>
+      </div>
+      <div class="karte">
+        <span class="artnr">Ref. 910</span>
+        <h3 style="margin-top:.5rem">Ruta ciclista del valle del Ruhr</h3>
+        <p style="color:var(--stahl);font-size:.88rem;margin-bottom:.6rem">5 días · Hagen → Duisburg · apta para familias</p>
+        <p>Etapas llanas a lo largo del Ruhr, entre patrimonio industrial y naturaleza. Ideal como primer viaje de varios días.</p>
+      </div>
+      <div class="karte">
+        <span class="artnr">Ref. 920</span>
+        <h3 style="margin-top:.5rem">Ruta del Bajo Rin</h3>
+        <p style="color:var(--stahl);font-size:.88rem;margin-bottom:.6rem">4 días · Krefeld → Kleve · nivel fácil</p>
+        <p>Paisajes abiertos, molinos de viento y diques en el Bajo Rin. Un recorrido tranquilo con muchas vistas.</p>
+      </div>
+      <div class="karte">
+        <span class="artnr">Ref. 930</span>
+        <h3 style="margin-top:.5rem">Montes del Weser</h3>
+        <p style="color:var(--stahl);font-size:.88rem;margin-bottom:.6rem">6 días · Hann. Münden → Bremen · nivel medio</p>
+        <p>Pueblos históricos con casas de entramado de madera, colinas con bosques y el valle del Weser. Una de las rutas fluviales en bicicleta más bonitas de Alemania.</p>
+      </div>
+      <div class="karte">
+        <span class="artnr">Ref. 940</span>
+        <h3 style="margin-top:.5rem">Ruta de puertos de montaña del Tirol del Sur</h3>
+        <p style="color:var(--stahl);font-size:.88rem;margin-bottom:.6rem">7 días · Bolzano · nivel exigente</p>
+        <p>Puertos alpinos, pueblos de montaña y un ambiente mediterráneo alrededor de Bolzano. Para ciclistas con experiencia en montaña.</p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ===== PRODUCCIÓN ===== -->
+  <section id="produktion">
+    <h2>Cómo fabricamos: la producción en Velowerk</h2>
+    <p style="margin-bottom:1rem">En 2026 Velowerk reorganizó su producción. Dejamos atrás la producción en taller de años anteriores y pasamos a la producción industrial en serie. Ahora cada grupo de productos utiliza el tipo de producción que mejor se ajusta a su volumen y a su número de variantes:</p>
+    <div class="tabelle-scroll">
+    <table>
+      <thead><tr><th>Área</th><th>Tipo de producción<br>(según el volumen)</th><th>Tipo de organización<br>(según el proceso)</th><th>Motivo</th></tr></thead>
+      <tbody>
+        <tr><td><b>Montaje final de bicicletas de ciudad, de trekking e infantiles</b></td><td>Producción en serie (Serienfertigung)</td><td>Producción en cadena (Fließfertigung): línea de montaje con ritmo fijo</td><td>Grandes volúmenes y pasos de trabajo estandarizados → tiempos de producción cortos, costes por unidad bajos</td></tr>
+        <tr><td><b>Bicicletas de montaña y pedelecs</b></td><td>Producción en serie (Serienfertigung)</td><td>Producción en grupos (Gruppenfertigung): células de producción</td><td>Muchas variantes, montaje de motor y batería. Los equipos montan un conjunto completo de forma flexible.</td></tr>
+        <tr><td><b>Bicicletas de carretera “Werden” y “Margarethe”</b></td><td>Producción en pequeñas series (Kleinserienfertigung), tamaño de lote 50</td><td>Producción en línea (Reihenfertigung)</td><td>Calidad exclusiva con costes previsibles. La producción unitaria se abandonó en 2026.</td></tr>
+        <tr><td><b>Construcción de cuadros (todos los modelos)</b></td><td>Producción de variantes (Sortenfertigung)</td><td>Producción en línea (Reihenfertigung): corte → soldadura → pintura → control</td><td>Los mismos juegos de tubos en distintas geometrías y tallas, en un solo proceso de producción</td></tr>
+        <tr><td><b>Prototipos y servicio técnico</b></td><td>Producción unitaria (Einzelfertigung)</td><td>Producción en taller (Werkstattfertigung)</td><td>Los nuevos desarrollos y las reparaciones necesitan flexibilidad, no un ritmo fijo</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="zwei-spalten" style="margin-top:1rem">
+      <div class="karte">
+        <h3>Producción para almacén (Lagerfertigung)</h3>
+        <p>Fabricamos nuestros modelos estándar <b>para el almacén</b>. Así los distribuidores pueden pedirlos con poca antelación. Estas bicicletas aparecen como productos terminados en nuestro balance.</p>
+      </div>
+      <div class="karte">
+        <h3>Producción por encargo (Auftragsfertigung)</h3>
+        <p>Las series de marca blanca (p. ej., para Cash&amp;Bike) solo las fabricamos <b>cuando un cliente ha hecho un pedido</b>. Su precio se fija de forma individual para cada cliente, como indica la lista de precios.</p>
+      </div>
+    </div>
+  </section>
+
+
+  <section>
+    <div class="karte" style="text-align:center">
+      <h3>Lo que dicen nuestros distribuidores</h3>
+      <p><span style="color:#F15B26;font-size:1.2rem;letter-spacing:2px">★★★★★</span> &nbsp;4,8 de 5 estrellas en 27 valoraciones verificadas</p>
+      <p><a href="../bewertungen.html" hreflang="de"><b>Leer todas las valoraciones de distribuidores o escribir la suya (en alemán) →</b></a></p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="fuss-inner">
+    <div>
+      <b>Velowerk Ruhr GmbH</b><br>
+      Helenenstraße 12 · 45143 Essen · Alemania<br>
+      Teléfono +49 201 8645-0 · Fax +49 201 8645-211<br>
+      info@velowerk-ruhr.de<br><br>
+      <a href="impressum.html">Aviso legal</a> · <a href="datenschutz.html">Política de privacidad</a> · <a href="kontakt.html">Contacto</a>
+    </div>
+    <div>
+      <b>Páginas</b><br>
+      <a href="produkte.html">Productos</a><br>
+      <a href="preisliste.html">Lista de precios</a><br>
+      <a href="team.html">Equipo y organigrama</a><br>
+      <a href="ueber-uns.html">Quiénes somos</a><br>
+      <a href="nachhaltigkeit.html">Sostenibilidad</a>
+    </div>
+    <div>
+      <b>Empresa</b><br>
+      <a href="news.html">Noticias y prensa</a><br>
+      <a href="karriere.html">Empleo</a><br>
+      <a href="../index.html" hreflang="de" lang="de">Deutsche Website</a><br>
+      <a href="../en/index.html" hreflang="en" lang="en">English website</a>
+    </div>
+  </div>
+  <div class="fiktiv">Velowerk Ruhr GmbH es una empresa modelo totalmente ficticia, creada para la enseñanza de economía de la empresa, contabilidad y economía. Todas las personas, datos bancarios, cifras y operaciones comerciales de la empresa son ficticios. Cualquier parecido con empresas reales es casual y no intencionado. Las referencias al BCE, a la Oficina Federal de Estadística de Alemania (Destatis), a los aranceles y a otros acontecimientos se refieren a hechos reales.<br>© 2026 Martin Frank · El concepto, los textos, los datos y el diseño están protegidos por derechos de autor. Se permite su uso en la enseñanza. Cualquier otro uso requiere la autorización del autor.</div>
+</footer>
+
+</body>
+</html>
