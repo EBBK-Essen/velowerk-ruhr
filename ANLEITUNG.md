@@ -253,3 +253,16 @@ Den Firmenauftritt gibt es zusätzlich auf Englisch, für den Englischunterricht
 Zahlen auf Englisch: Punkt als Dezimalzeichen, Komma als Tausendertrenner, Euro vorn, Prozent ohne Leerzeichen. Beispiel: 1.299,00 € wird €1,299.00, 9 % wird 9%.
 
 Neue Seite übersetzen: deutsche Seite nach `en/` kopieren, Kopf und Fuß aus `en/index.html` übernehmen, alle Pfade zu Bildern und Dateien mit `../` versehen, Text übersetzen. Danach in allen elf englischen Menüs und in der deutschen Seite den EN-Link auf die neue Datei setzen.
+
+## 13. Spanische Fassung (seit Dezember 2026)
+
+Den Firmenauftritt gibt es zusätzlich auf Spanisch, für Schülerinnen und Schüler mit Spanisch (Niveau etwa B1, Spanisch aus Spanien, Besucher werden mit „usted“ angesprochen). Aufbau wie die englische Fassung in Abschnitt 12.
+
+- Die spanischen Seiten liegen im Ordner `es/` unter **demselben Dateinamen** wie die deutschen und englischen. Es sind dieselben elf Seiten.
+- Der Umschalter im Kopf hat jetzt drei Flaggen: DE, EN, ES. Auf Seiten ohne spanische Fassung führt ES zur spanischen Startseite. Bis 479 px Breite blendet `styles.css` die aktuelle Sprache aus, damit der Kopf auf dem Handy passt.
+- Links von `es/` auf rein deutsche Seiten beginnen mit `../`, tragen `hreflang="de"` und im Text „(en alemán)“.
+- Zahlen auf Spanisch wie im Deutschen: Komma als Dezimalzeichen, Punkt als Tausendertrenner, Euro hinten, Prozent mit Leerzeichen. Beispiel: 1.290,00 €, 9 %. Artikelnummer heißt „Ref.“, UVP netto heißt „precio rec. sin IVA“ (nicht „PVP“, denn PVP enthält in Spanien die Mehrwertsteuer).
+- BWR-Fachbegriffe stehen wie im Englischen mit dem deutschen Begriff in Klammern.
+- Besonderheit: Auf den spanischen Seiten ist die Mallorca-Tour (Art.-Nr. 950) das Highlight mit ★, auf Deutsch und Englisch bleibt es die Südtirol-Tour 940. Auf der spanischen Produktseite steht 950 vorn, mit dem Foto `bilder/dl-mallorca.jpg`. Die Startseite `es/index.html` hat dazu eine eigene Mallorca-Kachel und den Hinweis auf Nuria Sánchez (Export) als spanischsprachige Ansprechpartnerin.
+
+**Wichtig:** Wer auf einer der elf Seiten etwas ändert, ändert jetzt **beide** Übersetzungen mit, `en/` und `es/`.

@@ -326,6 +326,8 @@ tr.zwischen td{font-weight:700;background:#FBEFE8}
 .reise-bild .reise-titel h3{color:var(--weiss);font-size:1.5rem;margin:0}
 .reise-text{padding:1.2rem 1.6rem 1.4rem}
 .reise-text .bildnachweis{margin-top:.8rem}
+/* Mallorca-Foto (es/): auf dem Handy höher, damit die Radfahrer sichtbar bleiben */
+@media(max-width:599.98px){.reise-bild img.reise-mallorca{aspect-ratio:4/3;object-position:72% 80% !important}}
 
 /* ---------- Bild mit Nachweis (Startseite) ---------- */
 .bild-mit-nachweis img{border-radius:8px;border:1px solid var(--linie)}
@@ -610,10 +612,10 @@ details.daten .tabelle-scroll{margin-top:.7rem}
 /* Keine automatische Silbentrennung in Überschriften von Zeitung und Newsroom */
 .zeitung .schlagzeile,.zeitung .unterzeile,.zeitung .kurz h3,.presse-meldung h3,#presse h2{hyphens:manual}
 
-/* ---------- Sprachumschalter DE / EN (seit 08.12.2026) ----------
+/* ---------- Sprachumschalter DE / EN / ES (EN seit 08.12.2026, ES seit 13.12.2026) ----------
    Steht im Kopf hinter dem Menü, außerhalb davon, damit er auch am Handy sichtbar bleibt.
    Optik und Fokusreihenfolge sind gleich: Logo, Menü, Flaggen ganz rechts.
-   Englische Seiten liegen im Ordner en/ unter gleichem Dateinamen. */
+   Englische Seiten liegen im Ordner en/, spanische im Ordner es/, jeweils unter gleichem Dateinamen. */
 .sprache{display:flex;align-items:center;gap:.2rem;flex:none}
 .sprache a{
   display:inline-flex;align-items:center;gap:.4rem;min-height:40px;padding:0 .55rem;
@@ -630,8 +632,8 @@ details.daten .tabelle-scroll{margin-top:.7rem}
   .sprache a{min-height:44px}
 }
 }
-/* schmale Handys: nur Flaggen, Kürzel bleibt für Screenreader */
-@media(max-width:419.98px){
+/* schmale Handys: nur Flaggen, Kürzel bleibt für Screenreader (seit drei Sprachen bis 479 px) */
+@media(max-width:479.98px){
   .sprache a{padding:0 .5rem;min-width:44px;justify-content:center}
   .sprache a span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   .menue-knopf span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -642,8 +644,14 @@ details.daten .tabelle-scroll{margin-top:.7rem}
   .sprache{gap:0}
   .sprache a{min-width:42px;padding:0 .4rem}
 }
-/* sehr schmale Handys: nur die jeweils andere Sprache zeigen */
-@media(max-width:359.98px){.sprache a[aria-current]{display:none}}
+/* schmale Handys: seit drei Sprachen (13.12.2026) nur die jeweils anderen Sprachen zeigen */
+@media(max-width:479.98px){.sprache a[aria-current]{display:none}}
+/* sehr schmale Handys: Firmenname und Flaggen etwas enger */
+@media(max-width:359.98px){
+  .brand-name{font-size:1rem}
+  .sprache a{min-width:40px;padding:0 .3rem}
+  .kopf-inner{gap:.35rem}
+}
 /* Desktop ab 1280 px: Menü und Umschalter teilen sich eine Zeile.
    Der Kopf wird nie breiter als 1320 px. Deshalb am Desktop nur Flaggen und etwas schmalere Menüpunkte. */
 @media(min-width:1280px){
@@ -652,8 +660,8 @@ details.daten .tabelle-scroll{margin-top:.7rem}
   .kopf-inner{gap:.75rem}
   nav.haupt{gap:0}
   nav.haupt a{padding:.45rem .5rem}
-  .sprache{gap:.15rem}
-  .sprache a{padding:0 .4rem}
+  .sprache{gap:0}
+  .sprache a{padding:0 .3rem}
   .sprache a span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 }
 /* Hinweis auf Seiten, die es nur auf Deutsch gibt */
