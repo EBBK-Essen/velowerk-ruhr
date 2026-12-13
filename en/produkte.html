@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Products | Velowerk Ruhr GmbH</title>
+<link rel="stylesheet" href="../styles.css">
+<link rel="icon" type="image/png" sizes="88x88" href="../bilder/logo-88.png">
+<link rel="alternate" hreflang="de" href="../produkte.html">
+<link rel="alternate" hreflang="en" href="produkte.html">
+<script src="../menue.js" defer></script>
+<style>
+/* ---- Trennband zwischen Eigenerzeugnisse und Handelswaren ---- */
+.sektionsbruch {
+  background: var(--kohle); /* Kohle statt Anthrazit: Orange-Eyebrow 5,3 : 1 */
+  border-top: 4px solid var(--signal);
+  margin: 3.5rem -1.2rem 0;
+  padding: 1.6rem 1.2rem 1.4rem;
+  color: var(--weiss);
+}
+.sektionsbruch .eyebrow {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: .75rem;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--signal);
+  margin-bottom: .5rem;
+}
+.sektionsbruch h2 {
+  color: var(--weiss);
+  margin-bottom: .3rem;
+  border: none;
+  padding: 0;
+}
+.sektionsbruch p {
+  color: var(--hellstahl);
+  font-size: .95rem;
+  max-width: 60ch;
+  margin-top: .4rem;
+}
+/* ---- Hintergrund Handelswaren-Block ---- */
+.sektion-hw-inhalt {
+  background: var(--hellstahl);
+  margin: 0 -1.2rem;
+  padding: 2rem 1.2rem 2.5rem;
+}
+.sektion-hw-inhalt .produkt {
+  background: var(--weiss);
+}
+.sektion-hw-inhalt .hinweis {
+  background: var(--weiss);
+}
+</style>
+</head>
+<body>
+
+<a class="sprunglink" href="#inhalt">Skip to content</a>
+<header class="site">
+  <div class="kopf-inner">
+    <a class="brand" href="index.html">
+      <picture><source type="image/webp" srcset="../bilder/logo-88.webp 88w, ../bilder/logo-176.webp 176w" sizes="44px"><img src="../bilder/logo-88.png" srcset="../bilder/logo-88.png 88w, ../bilder/logo-176.png 176w" sizes="44px" width="44" height="44" alt="Velowerk Ruhr GmbH logo"></picture>
+      <span class="brand-name">Velowerk <span>Ruhr</span></span>
+    </a>
+    <button type="button" class="menue-knopf" popovertarget="hauptmenue" aria-controls="hauptmenue" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menu</span></button>
+    <nav class="haupt" id="hauptmenue" popover aria-label="Main menu">
+      <a href="index.html">Home</a>
+      <a href="ueber-uns.html">About us</a>
+      <a href="produkte.html" class="aktiv" aria-current="page">Products</a>
+      <a href="preisliste.html">Price list</a>
+      <a href="team.html">Team</a>
+      <a href="nachhaltigkeit.html">Sustainability</a>
+      <a href="news.html">News</a>
+      <a href="karriere.html">Careers</a>
+      <a href="kontakt.html">Contact</a>
+    </nav>
+    <nav class="sprache" aria-label="Choose language">
+      <a href="../produkte.html" hreflang="de" lang="de" title="Deutsch" aria-label="Deutsch"><svg viewBox="0 0 5 3" aria-hidden="true" preserveAspectRatio="none"><rect width="5" height="1" fill="#000"/><rect y="1" width="5" height="1" fill="#DD0000"/><rect y="2" width="5" height="1" fill="#FFCE00"/></svg><span>DE</span></a>
+      <a href="produkte.html" hreflang="en" lang="en" title="English" aria-label="English" aria-current="true"><svg viewBox="0 0 60 30" aria-hidden="true" preserveAspectRatio="xMidYMid slice"><clipPath id="uk-s"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath><rect width="60" height="30" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#uk-s)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></svg><span>EN</span></a>
+    </nav>
+  </div>
+</header>
+<div class="hero" style="padding:3rem 1.2rem">
+  <div class="hero-inner">
+    <div class="eyebrow">Product range</div>
+    <h1>Our range</h1>
+    <p class="untertitel">14 bicycle models from our own production, plus merchandise and services. All prices are recommended retail prices (RRP), net, plus VAT.</p>
+  </div>
+</div>
+
+<main id="inhalt">
+
+  <h2 class="kategorie-titel">City bikes</h2>
+  <div class="produkt-gitter">
+    <div class="produkt"><img src="../bilder/rad-110.jpg" alt="City bike, model Gruga"><div class="pk"><span class="artnr">Item no. 110</span><h3>City “Gruga”</h3><p>Comfortable city bike with 7-speed hub gears and a low step-through frame.</p><div class="preis">€265.00 <small>RRP net</small></div></div></div>
+    <div class="produkt"><img src="../bilder/rad-120.jpg" alt="City bike, model Rü"><div class="pk"><span class="artnr">Item no. 120</span><h3>City “Rü”</h3><p>Light urban bike with belt drive for your daily ride through town.</p><div class="preis">€295.00 <small>RRP net</small></div></div></div>
+  </div>
+
+  <h2 class="kategorie-titel">Trekking bikes</h2>
+  <div class="produkt-gitter">
+    <div class="produkt"><img src="../bilder/rad-210.jpg" alt="Trekking bike, model Baldeney"><div class="pk"><span class="artnr">Item no. 210</span><h3>Trekking “Baldeney”</h3><p>All-rounder for longer rides. Named after our local loop around Lake Baldeney.</p><div class="preis">€345.00 <small>RRP net</small></div></div></div>
+    <div class="produkt"><img src="../bilder/rad-220.jpg" alt="Trekking bike, model Kettwig"><div class="pk"><span class="artnr">Item no. 220</span><h3>Trekking “Kettwig”</h3><p>Touring bike with a luggage rack system and hub dynamo for long distances.</p><div class="preis">€425.00 <small>RRP net</small></div></div></div>
+  </div>
+
+  <h2 class="kategorie-titel">Mountain bikes</h2>
+  <div class="produkt-gitter">
+    <div class="produkt"><img src="../bilder/rad-310.jpg" alt="Mountain bike, model Schurenbach"><div class="pk"><span class="artnr">Item no. 310</span><h3>MTB “Schurenbach”</h3><p>Hardtail for slag heaps, forests and trails. Robust and low-maintenance.</p><div class="preis">€455.00 <small>RRP net</small></div></div></div>
+    <div class="produkt"><img src="../bilder/rad-320.jpg" alt="Mountain bike, model Halde Pro"><div class="pk"><span class="artnr">Item no. 320</span><h3>MTB “Halde Pro”</h3><p>Full-suspension touring bike with a suspension fork bought in from the USA.</p><div class="preis">€915.00 <small>RRP net</small></div></div></div>
+  </div>
+
+  <h2 class="kategorie-titel">Road bikes</h2>
+  <div class="produkt-gitter">
+    <div class="produkt"><img src="../bilder/rad-410.jpg" alt="Road bike, model Werden"><div class="pk"><span class="artnr">Item no. 410</span><h3>Road “Werden”</h3><p>Entry-level road bike from series production with an aluminium frame.</p><div class="preis">€1,190.00 <small>RRP net</small></div></div></div>
+    <div class="produkt"><img src="../bilder/rad-420.jpg" alt="Road bike, model Margarethe"><div class="pk"><span class="artnr">Item no. 420</span><h3>Road “Margarethe”</h3><p>Professional racing bike from a limited small batch (50 units per batch). Exclusive, with industrial precision.</p><div class="preis">€2,290.00 <small>RRP net</small></div></div></div>
+  </div>
+
+  <h2 class="kategorie-titel">Children’s bikes</h2>
+  <div class="produkt-gitter">
+    <div class="produkt"><img src="../bilder/rad-510.jpg" alt="Children’s bike, model Flitzer"><div class="pk"><span class="artnr">Item no. 510</span><h3>Kids “Flitzer”</h3><p>16-inch starter bike for the youngest riders, with a coaster brake.</p><div class="preis">€195.00 <small>RRP net</small></div></div></div>
+    <div class="produkt"><img src="../bilder/rad-520.jpg" alt="Children’s bike, model Hopser"><div class="pk"><span class="artnr">Item no. 520</span><h3>Kids “Hopser”</h3><p>20-inch bike with 3-speed gears for the ride to school.</p><div class="preis">€255.00 <small>RRP net</small></div></div></div>
+  </div>
+
+  <h2 class="kategorie-titel">Pedelecs</h2>
+  <div class="produkt-gitter">
+    <div class="produkt"><img src="../bilder/rad-610.jpg" alt="E-city bike, model Zollverein"><div class="pk"><span class="artnr">Item no. 610</span><h3>E-City “Zollverein”</h3><p>Comfortable city pedelec with a mid-drive motor and a 500 Wh battery.</p><div class="preis">€2,450.00 <small>RRP net</small></div></div></div>
+    <div class="produkt"><img src="../bilder/rad-620.jpg" alt="E-mountain bike, model Emscher"><div class="pk"><span class="artnr">Item no. 620</span><h3>E-Trail “Emscher”</h3><p>Sporty e-mountain bike for slag heap tours and after-work rides.</p><div class="preis">€2,850.00 <small>RRP net</small></div></div></div>
+  </div>
+  <p class="bildnachweis">Product photos of our own products are AI-generated</p>
+
+  <!-- ===== DIVIDER: MERCHANDISE ===== -->
+  <div class="sektionsbruch">
+    <div class="eyebrow">Bought-in goods · No in-house production</div>
+    <h2>Merchandise</h2>
+    <p>Accessories, clothing from our own brand <i>RuhrPace</i> and our <i>RUHRWATT</i> sports nutrition. We buy them in and resell them unchanged. All prices RRP net, plus VAT.</p>
+  </div>
+  <div class="sektion-hw-inhalt" id="handelswaren">
+    <div class="produkt-gitter">
+      <div class="produkt"><img src="../bilder/hw-710-helm.jpg" alt="Bicycle helmet, item no. 710"><div class="pk"><span class="artnr zukauf">Item no. 710</span><h3>Bicycle helmet</h3><p>Lightweight racing helmet with ventilation and retention system. Ideal for sporty rides and city traffic. Sizes S to L.</p><div class="preis">€49.00 <small>RRP net</small></div></div></div>
+      <div class="produkt"><img src="../bilder/hw-720-trikot.jpg" alt="RuhrPace cycling jersey, item no. 720"><div class="pk"><span class="artnr zukauf">Item no. 720</span><h3>Cycling jersey <i>RuhrPace</i></h3><p>Close-fitting women’s performance jersey in anthracite and orange, with zip and three back pockets. Sizes XS to XL.</p><div class="preis">€39.00 <small>RRP net</small></div></div></div>
+      <div class="produkt"><img src="../bilder/hw-721-jacke.jpg" alt="RuhrPace rain jacket, item no. 721"><div class="pk"><span class="artnr zukauf">Item no. 721</span><h3>Rain jacket <i>RuhrPace</i></h3><p>Waterproof men’s softshell jacket. Windproof and breathable, with reflective details on the cuffs and hem. Sizes S to XXL.</p><div class="preis">€69.00 <small>RRP net</small></div></div></div>
+      <div class="produkt"><img src="../bilder/hw-730-schloss.jpg" alt="Folding lock, item no. 730"><div class="pk"><span class="artnr zukauf">Item no. 730</span><h3>Folding lock</h3><p>Compact 6-link folding lock with 8 mm steel links. Secure and easy to carry. Includes holder and 2 keys.</p><div class="preis">€35.00 <small>RRP net</small></div></div></div>
+      <div class="produkt"><img src="../bilder/hw-740-brille.jpg" alt="Sports sunglasses, item no. 740"><div class="pk"><span class="artnr zukauf">Item no. 740</span><h3>Sports sunglasses</h3><p>Rimless sports glasses with interchangeable lenses (tinted, clear, mirrored). UV400 protection, light TR90 frame.</p><div class="preis">€29.00 <small>RRP net</small></div></div></div>
+      <div class="produkt"><img src="../bilder/hw-750-werkzeug.jpg" alt="Tool set, item no. 750"><div class="pk"><span class="artnr zukauf">Item no. 750</span><h3>Tool set</h3><p>12-piece bicycle tool set in a roll-up bag: Allen keys, chain tool, tyre levers, Torx. For on the road and at home.</p><div class="preis">€24.00 <small>RRP net</small></div></div></div>
+      <div class="produkt"><img src="../bilder/hw-760-pflege.jpg" alt="Care kit, item no. 760"><div class="pk"><span class="artnr zukauf">Item no. 760</span><h3>Care kit</h3><p>3-piece care kit: chain lube 100 ml, cleaning spray 200 ml, chain degreaser 100 ml. For chain and derailleur.</p><div class="preis">€9.50 <small>RRP net</small></div></div></div>
+      <div class="produkt"><img src="../bilder/hw-770-energydrink.jpg" alt="RUHRWATT energy drink, item no. 770"><div class="pk"><span class="artnr zukauf">Item no. 770</span><h3>Energy drink <i>RUHRWATT</i></h3><p>Our energy drink for long rides, filled by Quellwerk Getränke in Hamm. 0% sugar, 15 g protein, with caffeine and magnesium. 250 ml can, plus €0.25 can deposit (Pfand).</p><div class="preis">€1.25 <small>RRP net</small></div></div></div>
+      <div class="produkt"><img src="../bilder/hw-771-riegel.jpg" alt="RUHRWATT protein bar, item no. 771"><div class="pk"><span class="artnr zukauf">Item no. 771</span><h3>Protein bar <i>RUHRWATT</i></h3><p>The bar to go with our energy drink: peanut caramel, 20 g protein, low in sugar. Energy for long rides, fits in any jersey pocket. 50 g bar.</p><div class="preis">€1.80 <small>RRP net</small></div></div></div>
+    </div>
+    <p class="bildnachweis">Product photos of the merchandise are AI-generated</p>
+    <div class="hinweis" style="margin-top:1.2rem">
+      <b>Accounting note:</b> When merchandise is purchased, it is posted to <b>account 6080 Expenses for merchandise (Aufwendungen für Handelswaren)</b> (an expense). Stock is shown on <b>account 2280 Merchandise (Handelswaren)</b>, and sales revenue on <b>account 5100 Sales revenue from merchandise (Umsatzerlöse für Handelswaren)</b>. This is different from finished goods (account 2200) and raw materials (account 2000). Merchandise leaves the company <i>unchanged</i>: there is no production process and no value is added in-house.
+    </div>
+  </div><!-- /.sektion-hw-inhalt -->
+
+  <!-- ===== SERVICES ===== -->
+  <section id="dienstleistungen">
+    <h2 class="kategorie-titel">Services</h2>
+
+    <!-- Hero card with photo -->
+    <div class="karte reise-karte">
+      <div class="reise-bild">
+        <img src="../bilder/dl-radreisen.jpg" alt="Guided cycling tour in the Alps, Velowerk">
+        <div class="reise-titel">
+          <div class="eyebrow">Travel agency</div>
+          <h3>Guided cycling tours</h3>
+        </div>
+      </div>
+      <div class="reise-text">
+        <p>Velowerk arranges guided tours of several days for cycling fans, from the Ruhr to the Alps. All tours are led by experienced guides and can be booked with luggage transport and route support. Hire bikes from our range are available on request.</p>
+        <p class="bildnachweis">AI-generated photo</p>
+      </div>
+    </div>
+
+    <!-- Four tour cards -->
+    <div class="produkt-gitter">
+      <div class="karte">
+        <span class="artnr">Item no. 910</span>
+        <h3 style="margin-top:.5rem">Ruhr Valley Cycle Route</h3>
+        <p style="color:var(--stahl);font-size:.88rem;margin-bottom:.6rem">5 days · Hagen → Duisburg · family-friendly</p>
+        <p>Flat stages along the Ruhr through industrial heritage and nature. Ideal as a first tour of several days.</p>
+      </div>
+      <div class="karte">
+        <span class="artnr">Item no. 920</span>
+        <h3 style="margin-top:.5rem">Lower Rhine Route</h3>
+        <p style="color:var(--stahl);font-size:.88rem;margin-bottom:.6rem">4 days · Krefeld → Kleve · easy</p>
+        <p>Wide landscapes, windmills and dykes on the Lower Rhine. Relaxed cycling with lots of views.</p>
+      </div>
+      <div class="karte">
+        <span class="artnr">Item no. 930</span>
+        <h3 style="margin-top:.5rem">Weser Uplands</h3>
+        <p style="color:var(--stahl);font-size:.88rem;margin-bottom:.6rem">6 days · Hann. Münden → Bremen · medium</p>
+        <p>Historic half-timbered towns, wooded hills and the Weser valley. One of the most beautiful river cycle routes in Germany.</p>
+      </div>
+      <div class="karte" style="border-left:4px solid var(--signal)">
+        <span class="artnr akzent">Item no. 940</span>
+        <h3 style="margin-top:.5rem">South Tyrol Mountain Pass Tour ★</h3>
+        <p style="color:var(--stahl);font-size:.88rem;margin-bottom:.6rem">7 days · Bolzano · challenging</p>
+        <p>Alpine passes, mountain villages and a Mediterranean setting around Bolzano. The highlight of the Velowerk tour programme.</p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ===== PRODUCTION ===== -->
+  <section id="produktion">
+    <h2>How we build: production at Velowerk</h2>
+    <p style="margin-bottom:1rem">In 2026 Velowerk reorganised its production. We moved away from the workshop production of earlier years towards industrial series production. Each product group now uses the production method that suits its volume and number of variants:</p>
+    <div class="tabelle-scroll">
+    <table>
+      <thead><tr><th>Area</th><th>Type of production<br>(by volume)</th><th>Type of organisation<br>(by process)</th><th>Reason</th></tr></thead>
+      <tbody>
+        <tr><td><b>Final assembly of city, trekking and children’s bikes</b></td><td>Series production (Serienfertigung)</td><td>Flow production (Fließfertigung): timed assembly line</td><td>High volumes and standardised work steps → short throughput times, low unit costs</td></tr>
+        <tr><td><b>MTBs and pedelecs</b></td><td>Series production (Serienfertigung)</td><td>Group production (Gruppenfertigung): production cells</td><td>Many variants, motor and battery assembly. Teams build a complete assembly flexibly.</td></tr>
+        <tr><td><b>Road bikes “Werden” and “Margarethe”</b></td><td>Small batch production (Kleinserienfertigung), batch size 50</td><td>Line production (Reihenfertigung)</td><td>Exclusive quality at predictable costs. One-off production was stopped in 2026.</td></tr>
+        <tr><td><b>Frame building (all models)</b></td><td>Multi-variant production (Sortenfertigung)</td><td>Line production (Reihenfertigung): cutting → welding → painting → inspection</td><td>The same tube sets in different geometries and sizes from one production process</td></tr>
+        <tr><td><b>Prototypes and service</b></td><td>One-off production (Einzelfertigung)</td><td>Workshop production (Werkstattfertigung)</td><td>New developments and repairs need flexibility rather than a fixed cycle</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="zwei-spalten" style="margin-top:1rem">
+      <div class="karte">
+        <h3>Make-to-stock production (Lagerfertigung)</h3>
+        <p>We produce our standard models <b>for stock</b>, so dealers can order them at short notice. You will find these bikes as finished goods in our balance sheet.</p>
+      </div>
+      <div class="karte">
+        <h3>Make-to-order production (Auftragsfertigung)</h3>
+        <p>We only build private label series (e.g. for Cash&amp;Bike) <b>once a customer has placed an order</b>. They are priced individually for each customer, as stated in the price list.</p>
+      </div>
+    </div>
+  </section>
+
+
+  <section>
+    <div class="karte" style="text-align:center">
+      <h3>What our dealers say</h3>
+      <p><span style="color:#F15B26;font-size:1.2rem;letter-spacing:2px">★★★★★</span> &nbsp;4.8 out of 5 stars from 27 verified reviews</p>
+      <p><a href="../bewertungen.html" hreflang="de"><b>Read all dealer reviews or write your own (German) →</b></a></p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="fuss-inner">
+    <div>
+      <b>Velowerk Ruhr GmbH</b><br>
+      Helenenstraße 12 · 45143 Essen · Germany<br>
+      Phone +49 201 8645-0 · Fax +49 201 8645-211<br>
+      info@velowerk-ruhr.de<br><br>
+      <a href="impressum.html">Legal notice</a> · <a href="datenschutz.html">Privacy policy</a> · <a href="kontakt.html">Contact</a>
+    </div>
+    <div>
+      <b>Pages</b><br>
+      <a href="produkte.html">Products</a><br>
+      <a href="preisliste.html">Price list</a><br>
+      <a href="team.html">Team &amp; organisation chart</a><br>
+      <a href="ueber-uns.html">About us</a><br>
+      <a href="nachhaltigkeit.html">Sustainability</a>
+    </div>
+    <div>
+      <b>Company</b><br>
+      <a href="news.html">News &amp; press review</a><br>
+      <a href="karriere.html">Careers</a><br>
+      <a href="../index.html" hreflang="de" lang="de">Deutsche Website</a>
+    </div>
+  </div>
+  <div class="fiktiv">Velowerk Ruhr GmbH is an entirely fictitious model company created for teaching business administration, accounting and economics. All people, bank details, figures and business transactions of the company are fictitious. Any similarity to real companies is coincidental and not intended. References to the ECB, the Federal Statistical Office (Destatis), customs duties and other events refer to real developments.<br>© 2026 Martin Frank · Concept, texts, data and design are protected by copyright. Use for teaching purposes is permitted. Any further use requires the author's permission.</div>
+</footer>
+
+</body>
+</html>
