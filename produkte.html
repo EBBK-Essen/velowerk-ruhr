@@ -5,11 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Produkte – Velowerk Ruhr GmbH</title>
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="startbuehne.css">
 <link rel="alternate" hreflang="de" href="produkte.html">
 <link rel="alternate" hreflang="en" href="en/produkte.html">
 <link rel="alternate" hreflang="es" href="es/produkte.html">
 <link rel="icon" type="image/png" sizes="88x88" href="bilder/logo-88.png">
 <script src="menue.js" defer></script>
+<script src="startbuehne.js" defer></script>
 <style>
 /* ---- Trennband zwischen Eigenerzeugnisse und Handelswaren ---- */
 .sektionsbruch {
@@ -55,7 +57,7 @@
 </head>
 <body>
 
-<a class="sprunglink" href="#inhalt">Zum Inhalt</a>
+<a class="sprunglink" href="#bestseller">Zum Inhalt</a>
 <header class="site">
   <div class="kopf-inner">
     <a class="brand" href="index.html">
@@ -84,7 +86,66 @@
   </div>
 </header>
 
-<div class="hero" style="padding:3rem 1.2rem">
+<!-- ===== BESTSELLER: drehen und zerlegen (Anleitung Abschnitt 14) ===== -->
+<section class="bestseller" id="bestseller" data-drehbilder="72" data-zerlegbilder="61" aria-labelledby="bs-titel">
+  <div class="bs-innen">
+    <div class="bs-links-spalte">
+      <div class="bs-flaeche">
+        <div class="bs-bild" role="slider" tabindex="0" aria-label="E-City Zollverein drehen, Bild des Rads" aria-valuemin="0" aria-valuemax="359" aria-valuenow="0">
+          <img src="bilder/start/rad.webp" width="2200" height="1238" alt="E-City Zollverein von der Seite">
+          <canvas></canvas>
+        </div>
+        <div class="bs-punkte" role="group" aria-label="Einzelteile">
+            <button type="button" style="left:43.5%;top:56.5%" aria-pressed="false" aria-label="1: Rahmen"><span aria-hidden="true">1</span></button>
+            <button type="button" style="left:55.8%;top:67%" aria-pressed="false" aria-label="2: Akku"><span aria-hidden="true">2</span></button>
+            <button type="button" style="left:53.8%;top:78.5%" aria-pressed="false" aria-label="3: Mittelmotor"><span aria-hidden="true">3</span></button>
+            <button type="button" style="left:24%;top:67.5%" aria-pressed="false" aria-label="4: Scheibenbremse"><span aria-hidden="true">4</span></button>
+            <button type="button" style="left:71.2%;top:62%" aria-pressed="false" aria-label="5: Federgabel"><span aria-hidden="true">5</span></button>
+            <button type="button" style="left:88.5%;top:80%" aria-pressed="false" aria-label="6: Laufräder"><span aria-hidden="true">6</span></button>
+            <button type="button" style="left:38%;top:14.5%" aria-pressed="false" aria-label="7: Sattel"><span aria-hidden="true">7</span></button>
+            <button type="button" style="left:76.3%;top:31.5%" aria-pressed="false" aria-label="8: Beleuchtung"><span aria-hidden="true">8</span></button>
+        </div>
+      </div>
+      <img class="bs-einzeln" src="bilder/start/teile.webp" width="2200" height="1238" loading="lazy" alt="E-City Zollverein in Einzelteilen">
+      <div class="bs-dreh">
+        <button type="button" class="bs-links-drehen" aria-label="30 Grad zurückdrehen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5v5h5M4.6 10A8 8 0 1 1 4 14"/></svg></button>
+        <span>Ziehen zum Drehen</span>
+        <button type="button" class="bs-rechts-drehen" aria-label="30 Grad weiterdrehen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 5v5h-5M19.4 10A8 8 0 1 0 20 14"/></svg></button>
+      </div>
+    </div>
+    <div class="bs-spalte">
+      <div class="bs-kopf">
+        <div class="eyebrow">Unser Bestseller · Art.-Nr. 610</div>
+        <h2 id="bs-titel">E-City »Zollverein«</h2>
+        <p>Komfortables City-Pedelec mit Mittelmotor und 625-Wh-Akku.</p>
+        <p class="bs-preis">2.450,00&nbsp;€ <small>UVP netto</small></p>
+      </div>
+      <div aria-live="polite">
+        <ol class="teile-liste">
+          <li><h3><span>1</span>Rahmen</h3><p>Unsere Rahmen aus Stahl und Aluminium entstehen in Reihenfertigung, vom Zuschnitt bis zur Lackierung.</p></li>
+          <li><h3><span>2</span>Akku</h3><p>Er speichert 625 Wh und kommt von Komponenta. Alte Akkus nehmen wir gegen Pfand zurück.</p></li>
+          <li><h3><span>3</span>Mittelmotor</h3><p>Er sitzt am Tretlager. Lieferant ist Komponenta Deutschland aus Dortmund.</p></li>
+          <li><h3><span>4</span>Scheibenbremse</h3><p>Sie arbeitet hydraulisch und kommt ebenfalls von Komponenta.</p></li>
+          <li><h3><span>5</span>Federgabel</h3><p>Sie kommt von SpringTech aus Portland in den USA. Die Lieferung per Schiff dauert acht bis elf Wochen.</p></li>
+          <li><h3><span>6</span>Laufräder</h3><p>28 Zoll groß, geliefert von Rota Systems aus Wuppertal.</p></li>
+          <li><h3><span>7</span>Sattel</h3><p>Unsere Sättel und Sattelstützen liefert Sedile aus Padova in Italien.</p></li>
+          <li><h3><span>8</span>Beleuchtung</h3><p>Das LED-System entspricht der StVZO und kommt von Lumen Nord aus Hamburg.</p></li>
+        </ol>
+      </div>
+      <div class="bs-blaettern">
+        <button type="button" class="bs-zurueck">Zurück</button>
+        <button type="button" class="bs-vor">Weiter</button>
+      </div>
+      <div class="bs-knoepfe"><button type="button" class="btn bs-zerlegen">In Einzelteile zerlegen</button></div>
+      <div class="bs-links">
+        <a href="#sortiment">Zum gesamten Sortiment</a>
+      </div>
+      <p class="bildnachweis">Bilder KI-generiert</p>
+    </div>
+  </div>
+</section>
+
+<div class="hero" id="sortiment" style="padding:3rem 1.2rem">
   <div class="hero-inner">
     <div class="eyebrow">Absatzprogramm</div>
     <h1>Unser Sortiment</h1>
@@ -126,7 +187,7 @@
 
   <h2 class="kategorie-titel">Pedelecs</h2>
   <div class="produkt-gitter">
-    <div class="produkt"><img src="bilder/rad-610.jpg" alt="E-City-Rad Modell Zollverein"><div class="pk"><span class="artnr">Art.-Nr. 610</span><h3>E-City »Zollverein«</h3><p>Komfortables City-Pedelec mit Mittelmotor und 500-Wh-Akku.</p><div class="preis">2.450,00 € <small>UVP netto</small></div></div></div>
+    <div class="produkt"><img src="bilder/rad-610.jpg" alt="E-City-Rad Modell Zollverein"><div class="pk"><span class="artnr">Art.-Nr. 610</span><h3>E-City »Zollverein«</h3><p>Komfortables City-Pedelec mit Mittelmotor und 625-Wh-Akku.</p><div class="preis">2.450,00 € <small>UVP netto</small></div></div></div>
     <div class="produkt"><img src="bilder/rad-620.jpg" alt="E-Mountainbike Modell Emscher"><div class="pk"><span class="artnr">Art.-Nr. 620</span><h3>E-Trail »Emscher«</h3><p>Sportives E-Mountainbike für Halden-Touren und Feierabendrunden.</p><div class="preis">2.850,00 € <small>UVP netto</small></div></div></div>
   </div>
   <p class="bildnachweis">Produktfotos der Eigenerzeugnisse KI-generiert</p>

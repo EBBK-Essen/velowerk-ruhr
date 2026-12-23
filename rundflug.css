@@ -1,0 +1,63 @@
+/* Unternehmensrundflug auf index.html (Anleitung Abschnitt 15) */
+.rf-start{display:none}
+.js-rf .rf-start{pointer-events:auto;display:inline-flex;align-items:center;gap:.9rem;margin-top:1.4rem;padding:.55rem 1.5rem .55rem .55rem;border:0;border-radius:999px;background:var(--signal-dunkel);color:var(--weiss);font:700 1.2rem 'Saira Condensed',sans-serif;letter-spacing:.03em;cursor:pointer;transition:background .2s}
+.rf-start:hover{background:var(--signal-tief)}
+.rf-start:focus-visible{outline:3px solid var(--anthrazit);outline-offset:3px}
+.rf-start i{width:46px;height:46px;border-radius:50%;background:var(--weiss);color:var(--signal-dunkel);display:grid;place-items:center}
+.rf-start svg{width:22px;height:22px;margin-left:3px}
+.rf-start small{display:block;font:400 .85rem 'Source Sans 3',sans-serif;letter-spacing:0}
+
+.rf{position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:var(--kohle);color:var(--weiss);overflow:hidden}
+.rf[open]{display:flex;flex-direction:column}
+.rf::backdrop{background:var(--kohle)}
+.rf-bild{position:relative;flex:1;min-height:0;overflow:hidden}
+.rf video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:var(--kohle)}
+.rf-bild::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,rgba(22,25,28,1),rgba(22,25,28,.55) 18%,rgba(22,25,28,0) 45%),linear-gradient(180deg,rgba(22,25,28,.6),rgba(22,25,28,0) 16%)}
+.rf-text{position:absolute;z-index:2;left:0;right:0;bottom:1.2rem;padding:0 clamp(1.2rem,4vw,4rem);transition:opacity .35s}
+.rf-text.weg{opacity:0}
+.rf-laedt{display:none;position:absolute;z-index:2;left:50%;top:45%;transform:translate(-50%,-50%);margin:0;font-weight:600;font-size:1.2rem;text-shadow:0 1px 8px rgba(22,25,28,.9)}
+.rf.laedt .rf-laedt{display:block}
+.rf-ende{display:none;flex-wrap:wrap;gap:.7rem;margin-top:1rem}
+.rf.ende .rf-ende{display:flex}
+.rf-ende button,.rf-ende a{min-height:48px;padding:0 1.3rem;display:inline-flex;align-items:center;border:1.5px solid var(--weiss);border-radius:999px;background:none;color:var(--weiss);font:600 1.05rem 'Source Sans 3',sans-serif;text-decoration:none;cursor:pointer}
+.rf-ende button{background:var(--signal-dunkel);border-color:var(--signal-dunkel)}
+.rf-ende a:focus-visible{outline:3px solid var(--signal);outline-offset:2px}
+.rf-text h2{font-size:clamp(2.2rem,5vw,4.4rem);line-height:1;font-weight:700;hyphens:none;margin:0}
+.rf-text p{margin:.5rem 0 0;font-size:1.2rem;color:var(--hellstahl);max-width:62ch}
+.rf-zu{position:absolute;z-index:3;top:1rem;right:1rem;min-height:48px;padding:0 1.1rem;display:inline-flex;align-items:center;gap:.5rem;border:0;border-radius:999px;background:rgba(22,25,28,.72);color:var(--weiss);font:600 1rem 'Source Sans 3',sans-serif;cursor:pointer}
+.rf-ton{position:absolute;z-index:3;top:1rem;right:10rem;min-height:48px;padding:0 1.1rem;display:inline-flex;align-items:center;gap:.5rem;border:0;border-radius:999px;background:rgba(22,25,28,.72);color:var(--weiss);font:600 1rem 'Source Sans 3',sans-serif;cursor:pointer}
+@media(max-width:480px){.rf-ton{right:4.4rem;padding:0 .85rem}.rf-zu{padding:0 .85rem}.rf-ton span,.rf-zu span{display:none}}
+.rf-ton svg,.rf-zu svg,.rf-pause svg{width:20px;height:20px}
+.rf-leiste{flex:none;display:flex;align-items:stretch;gap:.4rem;padding:.4rem clamp(1.2rem,4vw,4rem) .8rem;position:relative;z-index:2}
+.rf-pause{flex:none;width:52px;min-height:52px;border:1.5px solid var(--stahl-hell);border-radius:50%;background:none;color:var(--weiss);display:grid;place-items:center;cursor:pointer;margin-right:.6rem}
+.rf-orte{list-style:none;margin:0;padding:0;display:flex;flex:1;gap:.3rem;min-width:0;overflow-x:auto;scrollbar-width:none}
+.rf-orte::-webkit-scrollbar{display:none}
+.rf-orte li{flex:1 0 auto}
+.rf-orte button{--f:0;width:100%;min-height:52px;padding:0 .7rem;border:0;border-top:3px solid var(--stahl);border-image:linear-gradient(90deg,var(--signal) calc(var(--f)*100%),var(--stahl) 0) 1;background:none;color:var(--hellstahl);font:600 .98rem 'Source Sans 3',sans-serif;text-align:left;white-space:nowrap;cursor:pointer}
+.rf-orte button:hover,.rf-orte button[aria-current]{color:var(--weiss)}
+.rf-orte button[aria-current]{font-weight:700}
+.rf button:focus-visible{outline:3px solid var(--signal);outline-offset:-3px}
+.rf .bildnachweis{position:absolute;z-index:2;top:1.6rem;left:clamp(1.2rem,4vw,4rem);margin:0;color:var(--weiss);text-shadow:0 1px 6px rgba(22,25,28,.8);font:600 14px/1.35 'Source Sans 3',sans-serif}
+.rf .bildnachweis span{display:block}
+/* Textfassung nur für Vorleseprogramme */
+.rf-fassung{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:767.98px){
+  .rf-text p{font-size:1.05rem}
+  .rf-leiste{padding-bottom:1rem}
+}
+/* Hochformat: Film fast quadratisch, damit rechts und links mehr zu sehen ist. Text steht darunter. */
+@media(orientation:portrait){
+  .rf-bild{--h:min(100vw,calc(100% - 15rem))}
+  .rf video{top:5rem;height:var(--h)}
+  .rf-bild::after{display:none}
+  .rf-text{top:calc(5rem + var(--h) + 1.2rem);bottom:auto}
+}
+@media(max-height:500px){.rf-text h2{font-size:1.8rem}.rf-text p{font-size:.98rem;margin-top:.2rem}.rf-start small{display:none}.js-rf .rf-start{margin-top:.6rem}.rf-start i{width:36px;height:36px}}
+@media(max-width:1100px){.rf-orte{-webkit-mask-image:linear-gradient(90deg,transparent var(--links,0px),#000 calc(var(--links,0px)*2),#000 85%,transparent);mask-image:linear-gradient(90deg,transparent var(--links,0px),#000 calc(var(--links,0px)*2),#000 85%,transparent);padding-right:3rem}}
+@media print{.rf,.rf-start{display:none!important}}
+/* Breite Fenster: Taste rechts im freien Himmel, der Förderturm bleibt sichtbar */
+@media(min-width:768px) and (orientation:landscape){
+  .js-rf .station.himmel .rf-start{position:absolute;right:1.2rem;top:clamp(1.6rem,5vw,4.4rem);margin:0}
+}
+@media(max-width:767.98px),(orientation:portrait){.js-rf .rf-start{align-self:flex-start}}
+@media(max-width:480px){.rf.ende .rf-text p{display:none}.rf-ende{flex-wrap:nowrap;margin-top:.7rem}.rf-ende button,.rf-ende a{padding:0 .9rem;font-size:1rem;white-space:nowrap}}

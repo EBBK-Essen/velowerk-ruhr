@@ -3,14 +3,19 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Velowerk Ruhr GmbH – Fahrradwerk aus Essen</title>
+<title>Velowerk Ruhr GmbH | Fahrradwerk aus Essen</title>
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="startbuehne.css">
+<link rel="stylesheet" href="rundflug.css">
+<link rel="preload" as="image" href="bilder/start/werk.webp" type="image/webp">
 <link rel="alternate" hreflang="de" href="index.html">
 <link rel="alternate" hreflang="en" href="en/index.html">
 <link rel="alternate" hreflang="es" href="es/index.html">
 <link rel="icon" type="image/png" sizes="88x88" href="bilder/logo-88.png">
 <script src="menue.js" defer></script>
 <script src="aktuell.js" defer></script>
+<script src="startbuehne.js" defer></script>
+<script src="rundflug.js" defer></script>
 </head>
 <body>
 
@@ -43,6 +48,62 @@
   </div>
 </header>
 
+<!-- ===== STARTBILDSCHIRM: Heranzoomen ans Werk (Anleitung Abschnitt 14) ===== -->
+<section class="flug" id="flug" data-bilder="55" aria-label="Das Werk">
+  <div class="flug-buehne">
+    <img class="flug-bild" src="bilder/start/werk.webp" width="2200" height="1238" alt="Luftbild des Velowerks in Essen-Altendorf: Backsteinhalle mit Logo, dahinter ein Förderturm">
+    <canvas aria-hidden="true"></canvas>
+    <div class="flug-himmel"></div>
+    <div class="flug-verlauf"></div>
+    <div class="flug-texte">
+      <div class="station himmel" data-von="0" data-bis="0.16">
+        <div class="eyebrow">Fahrradwerk · Essen-Altendorf · seit 1996</div>
+        <h1>Velowerk Ruhr</h1>
+        <p class="zeile">Räder, die das Revier bewegen.</p>
+        <button type="button" class="rf-start"><i><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg></i><span>Unternehmensrundflug<small>Video · 67 Sekunden · mit Musik</small></span></button>
+      </div>
+      <div class="station" data-von="0.62" data-bis="1">
+        <h2>Ehemalige Zeche Helene</h2>
+        <p class="zeile">Hier entwickeln und bauen wir unsere Fahrräder.</p>
+      </div>
+    </div>
+    <div class="flug-fuss">
+      <p class="bildnachweis">KI-generiert</p>
+      <div class="flug-hinweis" aria-hidden="true">Scrollen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M5 13l7 7 7-7"/></svg></div>
+      <a class="flug-weiter" href="#nach-start">Zum Unternehmen</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== UNTERNEHMENSRUNDFLUG (Anleitung Abschnitt 15) ===== -->
+<dialog class="rf" id="rundflug" aria-label="Unternehmensrundflug" aria-describedby="rf-fassung">
+  <div class="rf-bild">
+    <video data-src="bilder/start/rundflug.mp4" data-schwenk="0:50 36.7:50 38.3:95 40.6:95 42.1:50 43:50 44:30 46:50 47.3:50 48.3:15 50:20 51.5:80 52.8:92 53.8:50 54.4:50 55.6:100 57.7:100 59.1:50" poster="bilder/start/rundflug.webp" playsinline preload="none" aria-label="Drohnenflug durch das Velowerk"></video>
+    <p class="bildnachweis"><span>Film und Musik KI-generiert</span> <span>Werk und Personen erfunden</span></p>
+    <p class="rf-fassung" id="rf-fassung">Der Film zeigt einen Flug durch das Werk: Empfang, Büro, Besprechungsraum, Konstruktion, Rahmenbau, Lackiererei, Endmontage, Lager und Versand. Es wird nicht gesprochen, nur Musik ist zu hören.</p>
+    <button type="button" class="rf-ton" aria-pressed="true" aria-label="Musik"></button>
+    <button type="button" class="rf-zu" aria-label="Schließen"><span>Schließen</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <p class="rf-laedt" role="status">Film lädt …</p>
+    <div class="rf-text"><div aria-live="polite"><h2></h2><p></p></div><div class="rf-ende"><button type="button">Noch einmal fliegen</button><a href="produkte.html">Zu den Produkten</a></div></div>
+  </div>
+  <div class="rf-leiste">
+    <button type="button" class="rf-pause" aria-label="Anhalten"></button>
+    <ol class="rf-orte" aria-label="Stationen">
+      <li><button type="button" data-zeit="0" data-titel="Das Velowerk" data-satz="Verwaltung im Glasbau, Fertigung in der alten Zechenhalle.">Anflug</button></li>
+      <li><button type="button" data-zeit="3.4" data-titel="Empfang und Ausstellung" data-satz="Unsere Räder stehen gleich am Eingang.">Empfang</button></li>
+      <li><button type="button" data-zeit="14.6" data-titel="Verwaltung und Vertrieb" data-satz="Hier arbeiten Einkauf, Vertrieb, Rechnungswesen, Personal und EDV.">Verwaltung</button></li>
+      <li><button type="button" data-zeit="23.2" data-titel="Besprechungsraum" data-satz="Mit Blick über das Ruhrgebiet.">Besprechung</button></li>
+      <li><button type="button" data-zeit="32" data-titel="Konstruktion" data-satz="Neue Modelle werden geplant und auf dem Prüfstand getestet.">Konstruktion</button></li>
+      <li><button type="button" data-zeit="37.2" data-titel="Rahmenbau" data-satz="Aus Stahl- und Aluminiumrohren werden Rahmen. Niklas Funke macht hier seine Ausbildung zur Fachkraft für Metalltechnik.">Rahmenbau</button></li>
+      <li><button type="button" data-zeit="42.1" data-titel="Lackiererei" data-satz="Jeder Rahmen bekommt seine Farbe.">Lackiererei</button></li>
+      <li><button type="button" data-zeit="47.5" data-titel="Endmontage" data-satz="Links läuft das Fließband, rechts arbeitet ein Team an der Fertigungsinsel. Die Produktion leitet Sabine Koslowski.">Endmontage</button></li>
+      <li><button type="button" data-zeit="54.1" data-titel="Lager" data-satz="Murat Aydın leitet Einkauf und Logistik. Er zeigt Lena Kaminski und Yusuf Demirel den Bestand.">Lager</button></li>
+      <li><button type="button" data-zeit="60.0" data-titel="Versand" data-satz="Von hier gehen die Räder an Fachhändler und Großhändler.">Versand</button></li>
+    </ol>
+  </div>
+</dialog>
+
+<div id="nach-start"></div>
 <!-- ===== AKTUELL-BAND: nur diesen Block ändern (Anleitung Abschnitt 10) =====
      Ausblenden: ganzen Block löschen oder bei <aside> das Wort hidden ergänzen. -->
 <aside class="aktuell-band" aria-label="Aktuelle Meldung" data-bis="2026-12-31">
@@ -57,12 +118,11 @@
 
 <div class="hero">
   <div class="hero-inner">
-    <div class="eyebrow">Fahrradwerk · Essen-Altendorf · seit 1996</div>
-    <h1>Räder, die das Revier bewegen.</h1>
+    <h2>Das Werk in Zahlen</h2>
     <p class="untertitel">Die Velowerk Ruhr GmbH entwickelt und produziert hochwertige City-, Trekking-, Mountain- und Rennräder sowie Pedelecs, gefertigt auf dem Gelände der ehemaligen Zeche Helene.</p>
     <div class="kennzahlen">
       <div class="kz"><b>14</b><span>Fahrradmodelle</span></div>
-      <div class="kz"><b>38</b><span>Beschäftigte</span></div>
+      <div class="kz"><b>48</b><span>Beschäftigte</span></div>
       <div class="kz"><b>7,2 Mio. €</b><span>Umsatz im Berichtsjahr</span></div>
       <div class="kz"><b>1996</b><span>Gegründet in Essen</span></div>
     </div>
@@ -75,8 +135,8 @@
   <section class="zwei-spalten">
     <div>
       <h2>Unternehmensporträt</h2>
-      <p>Die Maschinenbauingenieurin und ehemalige Amateur-Radrennfahrerin <b>Katharina Brandt</b> gründete die Velowerk Ruhr GmbH im Jahr 1996 in einer leerstehenden Maschinenhalle der ehemaligen Zeche Helene in Essen-Altendorf. Ihre Idee: robuste, langlebige Fahrräder für den Alltag im Revier – gebaut von Menschen aus der Region.</p>
-      <p style="margin-top:.7rem">2003 trat der Unternehmer <b>Dr. Stefan Roloff</b> als zweiter Gesellschafter in die GmbH ein und brachte das Kapital für die Modernisierung der Fertigung mit. Seit 2015 führt <b>Martin Frank</b> als Geschäftsführer die Geschäfte. Heute beschäftigt das Unternehmen 38 Mitarbeiterinnen und Mitarbeiter, darunter drei Auszubildende.</p>
+      <p>Die Maschinenbauingenieurin und ehemalige Amateur-Radrennfahrerin <b>Katharina Brandt</b> gründete die Velowerk Ruhr GmbH im Jahr 1996 in einer leerstehenden Maschinenhalle der ehemaligen Zeche Helene in Essen-Altendorf. Ihre Idee: robuste, langlebige Fahrräder für den Alltag im Revier, gebaut von Menschen aus der Region.</p>
+      <p style="margin-top:.7rem">2003 trat der Unternehmer <b>Dr. Stefan Roloff</b> als zweiter Gesellschafter in die GmbH ein und brachte das Kapital für die Modernisierung der Fertigung mit. Seit 2015 führt <b>Martin Frank</b> als Geschäftsführer die Geschäfte. Heute beschäftigt das Unternehmen 48 Mitarbeiterinnen und Mitarbeiter, darunter drei Auszubildende.</p>
       <p style="margin-top:.7rem">Hauptziel der Velowerk Ruhr GmbH ist die Produktion und der Absatz hochwertiger, langlebiger Fahrräder mit Gewinn. Die meisten Rahmen und Gabeln fertigt das Unternehmen selbst; Komponenten wie Schaltungen, Antriebe und Sättel werden von spezialisierten Lieferanten aus dem In- und Ausland bezogen.</p>
     </div>
     <div class="bild-mit-nachweis">
@@ -91,7 +151,7 @@
     <div class="zwei-spalten">
       <div class="karte">
         <h3>Eigenfertigung im Kern</h3>
-        <p>Rahmen aus Stahl und Aluminium entstehen in Reihenfertigung – vom Zuschnitt über das Schweißen bis zur Lackierung. Eine neue Lackieranlage ist geplant, die Entscheidung ist vertagt. Die Endmontage der Volumenmodelle läuft getaktet am Fließband, Pedelecs entstehen in flexiblen Fertigungsinseln.</p>
+        <p>Rahmen aus Stahl und Aluminium entstehen in Reihenfertigung, vom Zuschnitt über das Schweißen bis zur Lackierung. Eine neue Lackieranlage ist geplant, die Entscheidung ist vertagt. Die Endmontage der Volumenmodelle läuft getaktet am Fließband, Pedelecs entstehen in flexiblen Fertigungsinseln.</p>
       </div>
       <div class="karte">
         <h3>Vertrieb über den Fachhandel</h3>
@@ -136,7 +196,7 @@
       <a href="karriere.html">Karriere</a>
     </div>
   </div>
-  <div class="fiktiv">Die Velowerk Ruhr GmbH ist ein frei erfundenes Modellunternehmen für den Unterricht in Betriebswirtschaftslehre mit Rechnungswesen und in Volkswirtschaftslehre. Alle Personen, Bankverbindungen, Zahlen und Geschäftsvorfälle des Unternehmens sind fiktiv. Ähnlichkeiten mit real existierenden Unternehmen sind zufällig und nicht beabsichtigt. Verweise auf die EZB, das Statistische Bundesamt, Zölle und andere Ereignisse beziehen sich auf reale Entwicklungen.<br>© 2026 Martin Frank · Konzept, Texte, Daten und Gestaltung sind urheberrechtlich geschützt. Nutzung für Unterrichtszwecke gestattet; jede weitergehende Verwendung nur mit Genehmigung des Urhebers.</div>
+  <div class="fiktiv">Die Velowerk Ruhr GmbH ist ein frei erfundenes Modellunternehmen für den Unterricht in Betriebswirtschaftslehre mit Rechnungswesen und in Volkswirtschaftslehre. Alle Personen, Bankverbindungen, Zahlen und Geschäftsvorfälle des Unternehmens sind fiktiv. Ähnlichkeiten mit real existierenden Unternehmen sind zufällig und nicht beabsichtigt. Die Zeche Helene in Essen gab es wirklich. Das hier gezeigte Werksgelände ist erfunden. Verweise auf die EZB, das Statistische Bundesamt, Zölle und andere Ereignisse beziehen sich auf reale Entwicklungen.<br>© 2026 Martin Frank · Konzept, Texte, Daten und Gestaltung sind urheberrechtlich geschützt. Nutzung für Unterrichtszwecke gestattet; jede weitergehende Verwendung nur mit Genehmigung des Urhebers.</div>
 </footer>
 
 </body>

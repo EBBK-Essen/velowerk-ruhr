@@ -192,7 +192,7 @@ Interner Bereich neu:
 
 ## 10. Aktuell-Band austauschen (index.html)
 
-Auf der Startseite steht zwischen Kopf und Hero ein schmales Band „Aktuell“ mit
+Auf der Startseite steht unter dem Startbildschirm ein schmales Band „Aktuell“ mit
 einem Satz und einem Link auf eine Meldung im Newsroom. Es ist ein einzelner,
 kommentierter Block in index.html (`<!-- ===== AKTUELL-BAND ... -->` bis
 `<!-- ===== Ende AKTUELL-BAND ===== -->`).
@@ -266,3 +266,37 @@ Den Firmenauftritt gibt es zusätzlich auf Spanisch, für Schülerinnen und Sch�
 - Besonderheit: Auf den spanischen Seiten ist die Mallorca-Tour (Art.-Nr. 950) das Highlight mit ★, auf Deutsch und Englisch bleibt es die Südtirol-Tour 940. Auf der spanischen Produktseite steht 950 vorn, mit dem Foto `bilder/dl-mallorca.jpg`. Die Startseite `es/index.html` hat dazu eine eigene Mallorca-Kachel und den Hinweis auf Nuria Sánchez (Export) als spanischsprachige Ansprechpartnerin.
 
 **Wichtig:** Wer auf einer der elf Seiten etwas ändert, ändert jetzt **beide** Übersetzungen mit, `en/` und `es/`.
+
+## 14. Startbildschirm und Bestseller (seit Dezember 2026)
+
+1. **Startbildschirm** (`index.html`, `<section id="flug">`): Beim Scrollen fährt das Bild ans Werk heran. Es endet vor der Fassade.
+2. **Bestseller** (`produkte.html`, `<section id="bestseller">`): E-City »Zollverein« (Art.-Nr. 610), in 360 Grad drehbar und per Knopf in Einzelteile zerlegbar.
+
+Dazu gehören `startbuehne.css`, `startbuehne.js` und der Ordner `bilder/start/`.
+
+| Ordner oder Datei | Inhalt |
+|---|---|
+| `bilder/start/flug/000.webp` bis `054.webp` | Bildfolge Startbildschirm |
+| `bilder/start/dreh/000.webp` bis `071.webp` | Bildfolge Drehung, ein Bild je 5 Grad |
+| `bilder/start/zerlegt/000.webp` bis `060.webp` | Bildfolge Zerlegen |
+| `werk`, `rad`, `teile` (`.webp`) | scharfe Standbilder |
+
+Ändern:
+- **Texte im Startbildschirm:** direkt in `index.html`. `data-von` und `data-bis` geben an, wann ein Text zu sehen ist (0 = Anfang, 1 = Ende).
+- **Einzelteile:** Jeder Punkt ist ein `<button>` mit `left` und `top` in Prozent, dazu gehört der Eintrag an gleicher Stelle in `<ol class="teile-liste">`. Beide Listen müssen gleich lang sein.
+- **Andere Bilderzahl:** `data-bilder`, `data-drehbilder` oder `data-zerlegbilder` an der Section anpassen.
+- **Preis und Akku:** stehen auch weiter unten auf `produkte.html` und auf `preisliste.html`. Immer überall ändern.
+
+Ohne JavaScript und im Druck erscheinen Standbilder mit allen Texten. Bei reduzierter Bewegung bleibt der Startbildschirm ein Standbild. Die Bilder sind KI-generiert und so gekennzeichnet. Die englischen und spanischen Seiten haben beides noch nicht.
+
+## 15. Unternehmensrundflug (seit Dezember 2026)
+
+Die Play-Taste „Unternehmensrundflug“ auf dem Startbildschirm öffnet einen Film im Vollbild. Unten stehen die Stationen. Ein Klick springt direkt in die Abteilung.
+
+- Dateien: `rundflug.css`, `rundflug.js` und der Film `bilder/start/rundflug.mp4`. Der Film lädt erst nach dem Klick auf die Play-Taste.
+- Stationen: in `index.html` im Block `<dialog id="rundflug">`. Jeder Knopf hat `data-zeit` (Sekunde im Film), `data-titel` und `data-satz`.
+- Wird der Film ersetzt, die Werte in `data-zeit` und `data-schwenk` neu setzen.
+- `data-schwenk` am `<video>` gilt fürs Handy im Hochformat. Dort ist nur ein Ausschnitt zu sehen. `38.3:95` heißt: bei Sekunde 38,3 liegt der Ausschnitt bei 95 % nach rechts. Dazwischen schwenkt das Bild weich.
+- Tasten: Pfeil links und rechts wechselt die Station, Leertaste hält an, Escape schließt.
+- Das Standbild `bilder/start/rundflug.webp` erscheint, bis der Film geladen ist.
+- Der Film ist KI-generiert und so gekennzeichnet. Die Musik ist ebenfalls KI-generiert. Oben rechts lässt sie sich ausschalten. Der Hinweis im Player („Film und Musik KI-generiert“) muss stehen bleiben (Art. 50 KI-Verordnung). In der Filmdatei selbst steht oben in der Mitte „KI-generiert“.

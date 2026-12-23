@@ -1,0 +1,143 @@
+/* Velowerk Ruhr GmbH: Startbildschirm auf index.html und Bestseller auf produkte.html (360 Grad und Einzelteile).
+   Grundfassung = ohne JavaScript, bei reduzierter Bewegung und im Druck vollständig lesbar.
+   startbuehne.js setzt .buehne-an (Startbildschirm) und .js-bs (Bestseller) am <html>. */
+.flug{background:var(--kohle);color:var(--weiss);position:relative}
+.flug-bild{width:100%;aspect-ratio:16/9;max-height:70vh;object-fit:cover}
+.flug canvas,.flug-himmel,.flug-verlauf,.flug-hinweis,.flug-weiter{display:none}
+.flug-texte{max-width:1100px;margin:0 auto;padding:1.6rem 1.2rem 2rem;display:grid;gap:1.6rem}
+.flug .eyebrow{color:var(--hellstahl)}
+.flug h1{font-size:clamp(4rem,10vw,9.5rem);line-height:.92;hyphens:none}
+.flug h2{font-size:clamp(2.2rem,4.2vw,4rem);line-height:1;margin-bottom:.35rem;font-weight:700;hyphens:none}
+.flug .zeile{font-size:1.25rem;color:var(--hellstahl);max-width:40ch;margin-top:.6rem}
+.flug-fuss{max-width:1100px;margin:0 auto;padding:0 1.2rem 1rem;font-size:12px}
+.flug .bildnachweis,.flug-fuss .bildnachweis{color:var(--hellstahl);margin:0}
+
+.bestseller{background:#E8EAEC;margin:0;color:var(--anthrazit);padding:2.5rem 1.2rem}
+.bs-innen{max-width:1100px;margin:0 auto}
+.bs-bild{position:relative}
+.bs-bild img,.bs-einzeln{width:100%;height:auto}
+.bs-bild canvas,.bs-punkte,.bs-dreh,.bs-knoepfe,.bs-blaettern{display:none}
+.bestseller .eyebrow{letter-spacing:.06em;color:var(--signal-tief);margin-bottom:.6rem}
+.bestseller h2{font-size:clamp(2.2rem,4vw,3.6rem);line-height:1;font-weight:700;margin-bottom:.35em;hyphens:none}
+.bs-preis{font-family:'Saira Condensed',sans-serif;font-weight:700;font-size:2rem;line-height:1.1;margin:.8rem 0 0}
+.bs-preis small{font:400 .9rem 'Source Sans 3',sans-serif;color:var(--stahl)}
+.bs-links{display:flex;flex-wrap:wrap;gap:0 1.2rem;margin-top:.5rem}
+.bs-links a{color:var(--signal-tief);font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+.teile-liste{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.2rem;margin-top:1.4rem}
+.teile-liste h3{font-size:1.5rem;line-height:1.1}
+.teile-liste h3 span{font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:1rem;color:var(--signal-tief);margin-right:.35em}
+.bestseller .bildnachweis{color:#4C5760;margin-top:.6rem}
+.nur-fokus{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+/* ---------- Bedienung mit JavaScript (auch bei reduzierter Bewegung) ---------- */
+.js-bs .bs-einzeln{display:none}
+.js-bs .bs-bild{aspect-ratio:16/9;touch-action:pan-y;user-select:none;-webkit-user-select:none;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent),linear-gradient(transparent,#000 6%,#000 94%,transparent);
+  -webkit-mask-composite:source-in;
+  mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent),linear-gradient(transparent,#000 6%,#000 94%,transparent);
+  mask-composite:intersect}
+.js-bs .bs-bild.drehbar{cursor:grab}
+.js-bs .bs-bild.zieht{cursor:grabbing}
+.js-bs .bs-bild canvas{display:block;width:100%;height:100%}
+.js-bs .bs-bild:focus-visible{outline:3px solid var(--anthrazit);outline-offset:-6px}
+.js-bs .bs-bild>img{display:none}
+.js-bs .bs-knoepfe{display:block;margin-top:1rem}
+.js-bs .bs-dreh{display:flex;gap:.8rem;justify-content:center;align-items:center;min-height:48px;font-size:.95rem;color:#4C5760}
+.js-bs .bs-dreh button{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--anthrazit);background:transparent;color:var(--anthrazit);cursor:pointer;display:grid;place-items:center}
+.js-bs .bs-dreh button:hover{background:var(--weiss)}
+.js-bs .bs-dreh svg{width:22px;height:22px}
+.js-bs .teile-liste{display:block;margin:0}
+.js-bs .teile-liste li{display:none}
+.js-bs .bs-spalte.zerlegt .teile-liste li.aktiv{display:block}
+.js-bs .teile-liste h3{font-size:1.8rem}
+.js-bs .teile-liste h3 span{display:block;margin-bottom:.2rem}
+.js-bs .bs-spalte.zerlegt .bs-kopf p{display:none}
+.js-bs .bs-spalte.zerlegt .bs-kopf h2{font-size:1.35rem;margin-bottom:1rem}
+.js-bs .bs-spalte.zerlegt .bs-blaettern{display:flex;gap:.6rem;margin-top:.9rem}
+.bs-blaettern button{min-height:44px;padding:0 1rem;border-radius:6px;border:1.5px solid var(--anthrazit);background:transparent;color:var(--anthrazit);font:600 1rem 'Source Sans 3',sans-serif;cursor:pointer}
+.bs-blaettern button:hover{background:var(--weiss)}
+.js-bs .bs-knoepfe .btn{border:0;cursor:pointer;margin:0}
+.bestseller button:focus-visible,.bestseller a:focus-visible{outline:3px solid var(--anthrazit);outline-offset:3px}
+.js-bs .bs-flaeche{position:relative}
+.js-bs .bs-punkte{display:block;position:absolute;inset:0;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
+.js-bs .bs-punkte.an{opacity:1;visibility:visible}
+.bs-punkte button{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;padding:0;border:0;background:none;cursor:pointer;pointer-events:auto;display:grid;place-items:center;border-radius:50%}
+.bs-punkte button span{width:28px;height:28px;border-radius:50%;background:var(--signal-dunkel);color:var(--weiss);box-shadow:0 0 0 2px var(--weiss);font:500 14px/28px 'IBM Plex Mono',monospace;text-align:center}
+.bs-punkte button[aria-pressed="true"] span{width:36px;height:36px;line-height:36px;background:var(--anthrazit);box-shadow:0 0 0 2px var(--weiss),0 0 0 5px var(--signal)}
+
+/* ---------- Scrollbühnen ---------- */
+.buehne-an{--buehne:calc(100svh - var(--kopf-hoehe,67px))}
+.buehne-an .flug{height:240vh}
+.buehne-an .flug-buehne{position:sticky;top:var(--kopf-hoehe,67px);height:var(--buehne);overflow:hidden}
+.buehne-an .flug-bild{position:absolute;inset:0;height:100%;max-height:none;aspect-ratio:auto;object-fit:cover}
+.buehne-an .flug canvas{display:block;position:absolute;inset:0;width:100%;height:100%}
+.buehne-an .flug-verlauf{display:block;position:absolute;inset:0;opacity:0;background:linear-gradient(72deg,rgba(22,25,28,.9) 0,rgba(22,25,28,.8) 22%,rgba(22,25,28,.5) 38%,rgba(22,25,28,0) 60%)}
+.buehne-an .flug-buehne::after{content:"";position:absolute;inset:auto 0 0;height:140px;background:linear-gradient(0deg,rgba(22,25,28,.88),rgba(22,25,28,.78) 60px,rgba(22,25,28,0));pointer-events:none}
+.buehne-an .flug-texte{position:absolute;inset:0;max-width:none;padding:0;display:block;z-index:2;pointer-events:none}
+.buehne-an .station{position:absolute;left:50%;bottom:104px;width:min(1320px,100%);transform:translateX(-50%);padding:0 1.2rem;opacity:0;visibility:hidden}
+.buehne-an .station h2{max-width:7.5em;text-wrap:balance;text-shadow:0 1px 18px rgba(22,25,28,.45)}
+.buehne-an .station .zeile{max-width:30ch;text-shadow:0 1px 10px rgba(22,25,28,.6)}
+/* Name steht dunkel im hellen Himmel, das Werk darunter bleibt frei */
+.buehne-an .station.himmel{bottom:auto;top:clamp(1.4rem,6svh,4.5rem);color:var(--kohle)}
+.buehne-an .station.himmel .eyebrow,.buehne-an .station.himmel .zeile{color:var(--kohle);text-shadow:none;max-width:none}
+.buehne-an .station.himmel .zeile{font-weight:600}
+.flug-himmel{display:none}
+.buehne-an .flug-himmel{display:block;position:absolute;inset:0 0 40%;background:linear-gradient(rgba(233,236,238,.62),rgba(233,236,238,.4) 45%,rgba(233,236,238,0))}
+.buehne-an .flug-fuss{max-width:none;position:absolute;left:50%;bottom:0;width:min(1320px,100%);transform:translateX(-50%);z-index:3;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;min-height:64px;padding:0 1.2rem}
+.buehne-an .flug-hinweis{display:flex;align-items:center;gap:.5rem;font-size:1rem;font-weight:600;transition:opacity .3s}
+.buehne-an .flug-hinweis svg{width:20px;height:20px}
+.buehne-an .flug-weiter{display:inline-flex;align-items:center;justify-self:end;min-height:48px;color:var(--weiss);font-size:1rem;font-weight:600}
+.flug-weiter:focus-visible{outline:3px solid var(--signal);outline-offset:3px}
+
+/* ---------- Bestseller neben dem Text ---------- */
+.js-bs .bestseller{padding:1.6rem 1.2rem}
+.js-bs .bs-innen{max-width:1480px;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:40px;align-items:center}
+.js-bs .bs-links-spalte{width:min(100%,calc((100svh - 230px)*16/9));min-width:min(100%,520px);justify-self:center}
+.js-bs .bs-spalte{min-height:21rem;display:flex;flex-direction:column;justify-content:center}
+@media(max-width:1023.98px){
+  .js-bs .bs-innen{grid-template-columns:minmax(0,1fr);gap:.6rem}
+  .js-bs .bs-links-spalte{width:auto;min-width:0;margin:0 -1.2rem;justify-self:stretch}
+  .js-bs .bs-spalte{justify-content:flex-start}
+}
+@media(max-width:767.98px),(orientation:portrait){
+  .buehne-an .flug-bild{height:68%}
+  /* Hochformat: Name im Himmel, die Zeile steht unten im dunklen Feld */
+  .buehne-an .station.himmel{bottom:clamp(120px,17svh,210px);display:flex;flex-direction:column}
+  .buehne-an .station.himmel .zeile{margin-top:auto;color:var(--weiss);font-size:clamp(1.5rem,6.4vw,2.4rem);line-height:1.2;max-width:14em}
+  .buehne-an .flug{height:220svh}
+}
+@media(max-width:767.98px){
+  .buehne-an .flug-fuss{grid-template-columns:1fr auto;grid-template-rows:auto 48px;row-gap:0}
+  .buehne-an .flug-hinweis{grid-column:1/-1;grid-row:1;justify-self:start}
+  .buehne-an .station{bottom:104px}
+  .flug .zeile{font-size:1.15rem}
+  .bs-punkte button:nth-child(2){left:59.5%!important;top:50%!important}
+  .bs-punkte button span{width:22px;height:22px;font-size:12px;line-height:22px}
+  .bs-punkte button[aria-pressed="true"] span{width:26px;height:26px;line-height:26px;box-shadow:0 0 0 2px var(--weiss),0 0 0 4px var(--signal)}
+}
+/* Handy quer */
+@media(max-height:500px) and (orientation:landscape){
+  .buehne-an .station.himmel{top:.8rem}
+  .buehne-an .station.himmel h1{font-size:3rem}
+  .buehne-an .station.himmel .zeile{font-size:1rem;margin-top:.2rem}
+  .buehne-an .station:not(.himmel){bottom:72px}
+  .js-bs .bestseller{padding:.6rem 1.2rem}
+  .js-bs .bs-innen{grid-template-columns:minmax(0,1fr) 260px;gap:1rem;align-items:center}
+  .js-bs .bs-links-spalte{width:min(100%,calc((100svh - 140px)*16/9));margin:0;justify-self:center}
+  .js-bs .bs-spalte{min-height:0}
+  .bestseller h2{font-size:1.7rem}
+  .bs-preis{font-size:1.5rem;margin-top:.3rem}
+}
+@media(prefers-reduced-motion:reduce){.bs-punkte{transition:none!important}}
+
+/* Der dunkle Block darunter trägt jetzt eine H2 */
+.hero h2{font-size:clamp(2.2rem,4.6vw,3.4rem);font-weight:700}
+
+@media print{
+  .flug,.buehne-an .flug,.bestseller{height:auto;background:none;color:var(--anthrazit)}
+  .flug-buehne,.bs-innen,.buehne-an .station,.buehne-an .flug-texte,.buehne-an .flug-fuss{position:static!important;height:auto!important;display:block!important;opacity:1!important;visibility:visible!important;transform:none!important}
+  .flug canvas,.flug-verlauf,.flug-hinweis,.flug-weiter,.bs-bild canvas,.bs-punkte,.bs-dreh,.bs-knoepfe,.bs-blaettern,.flug-buehne::after{display:none!important}
+  .flug .zeile,.flug .eyebrow,.flug .bildnachweis{color:var(--anthrazit)}
+  .flug-bild,.bs-bild,.bs-bild>img,.bs-einzeln{display:block!important;max-width:12cm;-webkit-mask:none!important;mask:none!important}
+  .js-bs .teile-liste li,.js-bs .bs-spalte .bs-kopf,.js-bs .bs-spalte .bs-kopf p{display:block!important}
+}
