@@ -276,10 +276,11 @@ Dazu gehören `startbuehne.css`, `startbuehne.js` und der Ordner `bilder/start/`
 
 | Ordner oder Datei | Inhalt |
 |---|---|
-| `bilder/start/flug/000.webp` bis `054.webp` | Bildfolge Startbildschirm |
+| `bilder/start/flug-gross/000.webp` bis `054.webp` | Bildfolge Startbildschirm für Computer und Tafel (2240 × 1260) |
+| `bilder/start/flug/000.webp` bis `054.webp` | dieselbe Bildfolge fürs Handy (1600 × 900) |
 | `bilder/start/dreh/000.webp` bis `071.webp` | Bildfolge Drehung, ein Bild je 5 Grad |
 | `bilder/start/zerlegt/000.webp` bis `060.webp` | Bildfolge Zerlegen |
-| `werk`, `rad`, `teile` (`.webp`) | scharfe Standbilder |
+| `werk`, `ende`, `rad`, `teile` (`.webp`) | scharfe Standbilder. `werk` ist der Anfang, `ende` der Schluss der Kamerafahrt |
 
 Ändern:
 - **Texte im Startbildschirm:** direkt in `index.html`. `data-von` und `data-bis` geben an, wann ein Text zu sehen ist (0 = Anfang, 1 = Ende).

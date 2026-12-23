@@ -51,14 +51,14 @@
     }
     return null;
   };
-  /* Zeichnet Bild k (Kommazahl). An den Enden liegt das scharfe Standbild darüber. */
+  /* Zeichnet Bild k (Kommazahl). An den Enden liegt das scharfe Standbild darüber, aber nur solange genau dieses Bild an der Reihe ist. Sonst entstehen Doppelkonturen. */
   Folge.prototype.zeichnen = function (ctx, k, r) {
     var b = this.naechstes(grenze(Math.round(k), 0, this.n - 1)), f = this;
     ctx.imageSmoothingQuality = 'high';
     if (!b) Object.keys(f.scharf).some(function (s) { return (b = f.scharf[s].bild); });
     if (b) ctx.drawImage(b, r.x, r.y, r.w, r.h);
     Object.keys(f.scharf).forEach(function (s) {
-      var a = 1 - Math.abs(k - s) / 2;
+      var a = 1 - Math.abs(k - s) * 2;
       if (f.scharf[s].bild && a > 0) { ctx.globalAlpha = b ? a : 1; ctx.drawImage(f.scharf[s].bild, r.x, r.y, r.w, r.h); ctx.globalAlpha = 1; }
     });
   };
@@ -79,7 +79,8 @@
   /* ---------- 1. Startbildschirm: beim Scrollen ans Werk heran ---------- */
   function startbildschirm() {
     var n = Number(flug.dataset.bilder);
-    var folge = new Folge(B + 'flug/', n, 1, { 0: { src: B + 'werk.webp' } });
+    var scharf = { 0: { src: B + 'werk.webp' } }; scharf[n - 1] = { src: B + 'ende.webp' };
+    var folge = new Folge(B + (klein ? 'flug/' : 'flug-gross/'), n, 1, scharf);
     var c = flug.querySelector('canvas'), ctx = c.getContext('2d');
     var stationen = [].slice.call(flug.querySelectorAll('.station'));
     var verlauf = flug.querySelector('.flug-verlauf'), himmel = flug.querySelector('.flug-himmel'), hinweis = flug.querySelector('.flug-hinweis');
